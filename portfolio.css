@@ -29,7 +29,10 @@ p{max-width:40ch;margin:1.4em 0;font-size:clamp(16px,1.3vw,23px);letter-spacing:
 .mark{width:1em;height:1em}
 header .cta,article .cta{background:var(--amber);color:var(--ink);font-weight:550}
 .cta:hover{background:var(--ink);color:white}
-#work .row{flex-wrap:wrap;margin-bottom:2.5rem}
+#work .row{flex-wrap:wrap;margin-bottom:12px}
+.roas-guide{margin-bottom:20px;border:0}
+.roas-guide summary{width:fit-content;color:var(--accent);font-size:15px;padding:10px 0}
+.roas-guide p{margin:4px 0 12px;max-width:76ch}
 .filters{display:flex;gap:5px;border-bottom:1px solid #bccce5}
 .filters button{display:flex;gap:8px;align-items:center;font-size:15px;background:transparent;color:var(--ink);border-radius:0;padding:15px;border-bottom:3px solid transparent}
 .filters button:is(:hover,:focus-visible){background:#fff;color:var(--ink);border-color:#868e96}
@@ -214,7 +217,6 @@ main h1{font-size:7.1vw}
 #services .serviceLinks a{color:var(--accent);font-size:15px;text-decoration:none}
 #services .serviceLinks a:hover{text-decoration:underline}
 .orders{font-size:14px;margin:0 0 10px}
-.takeaway{margin:0 0 16px;font-size:16px;max-width:72ch}
 .caseLink{display:inline-block;margin:10px 0;color:var(--accent)}
 #process{background:white}
 #contact{background:var(--ink);color:white;flex-wrap:wrap;gap:18px;padding-block:40px}
@@ -311,7 +313,6 @@ main h1{font-size:7.1vw}
   display:grid;
   grid-template-rows:auto 1fr auto;
 }
-#plans .quote{font-size:clamp(16px,1.3vw,20px);max-width:72ch}
 #plans .pricing{max-width:80ch;margin:24px auto 0;text-align:center;font-size:15px;color:#505660;text-wrap:balance}
 .opening article>div span{display:block;color:#505961;font-size:.83em;font-weight:500}
 #tools{justify-content:flex-start;gap:clamp(12px,1.5vw,32px);margin-top:2svh;font-size:clamp(13px,1.05vw,18px);font-weight:600}
