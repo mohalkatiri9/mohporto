@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 56" fill="#1c2024">
+  <title>Moh</title>
+  <g transform="rotate(-10 44 27)">
+    <path d="M5 33V7h8l6 16 6-16h8v26h-6V16l-6 17h-4l-6-17v17Z"/>
+    <path fill-rule="evenodd" d="M46 13a10.3 10.3 0 1 0 0 20.6 10.3 10.3 0 1 0 0-20.6Zm0 5c5.6 0 5.6 10.6 0 10.6S40.4 18 46 18Z"/>
+    <path d="M59 33V6h6v10c4-5.5 13-3.7 13 4.5V33h-6V22c0-5.5-7-5-7 .2V33Z"/>
+    <path d="M6 46Q32 34 66 40" fill="none" stroke="#1c2024" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="75" cy="41.5" r="2.6"/>
+    <circle cx="83" cy="43.5" r="2.2"/>
+  </g>
+</svg>
