@@ -311,6 +311,7 @@ main h1{font-size:7.1vw}
   grid-template-rows:auto 1fr auto;
 }
 #plans .quote{font-size:clamp(16px,1.3vw,20px);max-width:72ch}
+#plans .pricing{max-width:80ch;margin:24px auto 0;text-align:center;font-size:15px;color:#505660;text-wrap:balance}
 .opening article>div span{display:block;color:#505961;font-size:.83em;font-weight:500}
 #tools{justify-content:flex-start;gap:clamp(12px,1.5vw,32px);margin-top:2svh;font-size:clamp(13px,1.05vw,18px);font-weight:600}
 #tools a{display:flex;align-items:center;gap:.35em;min-height:32px}
