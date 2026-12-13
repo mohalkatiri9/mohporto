@@ -61,7 +61,7 @@ details p{font-size:16px;max-width:65ch;margin:0 0 16px}
 #faq>div{width:48%}
 input,textarea{display:block;width:100%;background:transparent;color:inherit;border:0;border-bottom:1px solid #868e96;padding:8px 0;font:inherit;margin-bottom:18px}
 #compare{text-align:center}
-#compare p{max-width:56ch;margin:20px auto 32px}
+#compare h2{margin-bottom:32px}
 #compare table{width:100%;max-width:1100px;margin:auto;table-layout:fixed;border-spacing:0;background:white;border-radius:20px;overflow:hidden;text-align:left;line-height:1.4}
 #compare :is(th,td){padding:18px 2%;overflow-wrap:anywhere}
 #compare th{font-weight:600}
@@ -81,7 +81,6 @@ input,textarea{display:block;width:100%;background:transparent;color:inherit;bor
  #compare thead th{font-size:1em}
  #compare :is(th,td),#compare tbody td:nth-child(2){padding:14px 2.4%}
  #compare tbody td:nth-child(2)::before{display:none}
- #compare p{padding-inline:4%}
 }
 #audit{color:var(--ink)}
 #audit i{color:var(--accent)}
@@ -212,6 +211,13 @@ main h1{font-size:7.1vw}
 .step{display:flex;align-items:center;justify-content:space-between}
 .step svg{stroke-width:1.7}
 .step b{font-size:15px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+#problems .four{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){
+ #problems .four{grid-template-columns:1fr;gap:16px}
+ #problems .four>div{display:grid;grid-template-columns:40px 1fr;column-gap:10px;padding-top:16px}
+ #problems .four svg{grid-row:1/3}
+ #problems .four h3{margin:0 0 4px}
+}
 #services{background:white}
 .serviceLinks{display:flex;gap:12px 20px;flex-wrap:wrap;margin-bottom:26px}
 #services .serviceLinks a{color:var(--accent);font-size:15px;text-decoration:none}
