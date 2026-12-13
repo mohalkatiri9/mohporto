@@ -118,6 +118,15 @@ input,textarea{display:block;width:100%;background:transparent;color:inherit;bor
 #faq summary::-webkit-details-marker{display:none}
 #faq summary::after{content:"+"}
 #faq details[open] summary::after{content:"−"}
+#email-note{color:#a12323;font-size:14px}
+.closing{background:var(--ink);color:white;text-align:center;border-bottom:1px solid #ffffff38}
+.closing h2{max-width:20ch;margin:auto;text-wrap:balance;font-size:clamp(34px,4.6vw,80px)}
+.closing i{color:var(--amber)}
+.closing p{margin:22px auto 30px;max-width:52ch;text-wrap:balance}
+.closing div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.closing .cta{border:1px solid white;font-weight:600}
+.closing .cta:first-child{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.closing .cta:is(:hover,:focus-visible){background:white;border-color:white;color:var(--ink)}
 footer{border-top:1px solid #343a4026}
 dialog{width:min(440px,94%);background:var(--paper);border:none;color:inherit;padding:26px;overflow-wrap:anywhere}
 dialog::backdrop{background:#1c2024d9}

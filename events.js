@@ -20,7 +20,7 @@ if (chat && 'IntersectionObserver' in window) {
     }
     chat.hidden = visible.size > 0
   })
-  document.querySelectorAll('#audit, #contact').forEach(element => observer.observe(element))
+  document.querySelectorAll('#audit, .closing, #contact').forEach(element => observer.observe(element))
   const comparison = document.querySelector('#compare table')
   if (comparison) {
     const compact = matchMedia('(max-width: 900px)')
