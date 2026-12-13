@@ -21,6 +21,20 @@ if (chat && 'IntersectionObserver' in window) {
     chat.hidden = visible.size > 0
   })
   document.querySelectorAll('#audit, #contact').forEach(element => observer.observe(element))
+  const comparison = document.querySelector('#compare table')
+  if (comparison) {
+    const compact = matchMedia('(max-width: 900px)')
+    function watchComparison() {
+      if (compact.matches) observer.observe(comparison)
+      else {
+        observer.unobserve(comparison)
+        visible.delete(comparison)
+        chat.hidden = visible.size > 0
+      }
+    }
+    watchComparison()
+    compact.addEventListener('change', watchComparison)
+  }
 }
 // Keep the last campaign result readable while it scrolls past the chat button.
 const resultsStrip = document.querySelector('.proof')
