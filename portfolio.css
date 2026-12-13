@@ -11,8 +11,8 @@ a:not(.cta):hover{text-decoration:underline;text-underline-offset:5px}
 header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:2vw}
 header,footer{padding:20px 6%;font-size:14px}
 header{border-bottom:1px solid #343a4026}
-.logo{font-weight:750;font-size:32px;letter-spacing:-.075em}
-.logo span,i{color:var(--accent)}
+.logo img{display:block;width:83px;height:48px;margin:0}
+i{color:var(--accent)}
 header .cta{padding:11px 20px}
 main,section{padding:5vw 6%}
 main,#services,#audit,#faq{display:flex;align-items:center;justify-content:space-between;gap:4%}
