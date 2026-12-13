@@ -208,9 +208,6 @@ main h1{font-size:7.1vw}
 .takeaway{margin:0 0 16px;font-size:16px;max-width:72ch}
 .caseLink{display:inline-block;margin:10px 0;color:var(--accent)}
 #process{background:white}
-.sample table{border-collapse:collapse;text-align:left;font-size:14px;margin:10px 0 24px;width:100%}
-.sample :is(td,th){border-bottom:1px solid #1c20243d;padding:10px 6px}
-#audit .sample summary{justify-content:space-between}
 #contact{background:var(--ink);color:white;flex-wrap:wrap;gap:18px;padding-block:40px}
 #contact a{overflow-wrap:anywhere}
 #contact a:first-child{font-size:1.3em;font-weight:600;color:var(--amber)}
@@ -232,7 +229,6 @@ main h1{font-size:7.1vw}
  .four{gap:24px 16px;font-size:14px;margin-top:28px}
  .four h3{font-size:19px}
  #contact{align-items:flex-start;flex-direction:column}
- .sample table{font-size:12px}
  #audit-request .send button{width:100%}
  .more{font-size:14px}
 }
@@ -253,7 +249,6 @@ main h1{font-size:7.1vw}
 #audit .extra summary:after{margin-left:auto}
 #audit-request .extra[open]{padding-bottom:12px}
 #audit .coverage details:last-child{border-bottom:0}
-#audit .coverage .sample{border-bottom:1px solid #1c202455}
 #audit-request textarea{resize:vertical}
 .plans{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .plans{margin-top:36px;gap:14px}
@@ -265,13 +260,7 @@ main h1{font-size:7.1vw}
 .plans li{display:flex;align-items:flex-start;gap:10px}
 .plans li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;background:var(--accent);clip-path:polygon(0 48%,12% 36%,38% 62%,87% 12%,100% 25%,38% 88%)}
 .plans>div:last-child li::before{background:var(--amber)}
-.plans details{margin:auto 0 20px;border-color:#9199ac70}
-.plans summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;font-size:15px;font-weight:650}
-.plans summary::-webkit-details-marker{display:none}
-.plans summary::after{content:"+";font-size:22px;line-height:1}
-.plans details[open] summary::after{content:"−"}
-.plans details p{font-size:15px;line-height:1.6}
-.plans strong{padding-bottom:6px;font-size:15px}
+.plans strong{margin-top:auto;border-top:1px solid #9199ac70;padding:18px 0 6px;font-size:15px}
 .plans a{color:var(--accent);font-weight:550}
 .plans>div:last-child{background:var(--ink);color:white}
 .plans>div:last-child a{color:var(--amber)}
