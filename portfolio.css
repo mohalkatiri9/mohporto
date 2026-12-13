@@ -63,19 +63,14 @@ input,textarea{display:block;width:100%;background:transparent;color:inherit;bor
 #compare :is(th,td){padding:18px 2%;overflow-wrap:anywhere}
 #compare th{font-weight:600}
 #compare thead th{font-size:1.12em}
-#compare th:first-child{width:15%}
+#compare th:first-child{width:20%}
 #compare tbody :is(th,td){border-top:1px solid #e3e5ed}
-#compare tr>:nth-child(2){width:32%;background:var(--ink);color:white;border-color:#3e4246}
+#compare tr>:nth-child(2){width:40%;background:var(--ink);color:white;border-color:#3e4246}
 #compare thead tr>:nth-child(2){color:var(--amber)}
 #compare tbody td:nth-child(n+3){color:#505660}
 #compare tbody td:nth-child(2){position:relative;padding-left:calc(2% + 28px)}
 #compare tbody td:nth-child(2)::before{content:"✓";position:absolute;left:5%;top:50%;transform:translateY(-50%);background:var(--amber);color:var(--ink);font:bold 13px/19px sans-serif;width:19px;text-align:center;border-radius:50%}
-.compare-choice{display:none}
 @media(max-width:900px){
- .compare-choice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;font-weight:600;font-size:14px}
- .compare-choice select{font:inherit;border:1px solid var(--accent);border-radius:8px;background:white;color:var(--accent);padding:10px;cursor:pointer}
- #compare:has(option[value="specialists"]:checked) tr>:nth-child(4),
- #compare:has(option[value="ads"]:checked) tr>:nth-child(3){display:none}
  #compare{padding:44px 3%}
  #compare table{font-size:clamp(12px,3.5vw,15px);border-radius:12px}
  #compare th:first-child{width:22%}
