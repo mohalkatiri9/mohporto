@@ -177,6 +177,34 @@
 </div>
 <small>Platforms may count the same order. Avoid adding sales across reports.</small>
 </section>
+<section id="website-optimization" aria-labelledby="speed-title">
+<div>
+<strong class="speed-label">Website optimization</strong>
+<h2 id="speed-title">A fast store with <i>300+ live products</i></h2>
+<p>On the page tested, shoppers saw the largest image or text block within <b>1.6 seconds on mobile</b> and <b>1.2 seconds on desktop</b> in at least 75% of measured visits.</p>
+<a class="caseLink" href="#audit-request">Request a store speed audit ↓</a>
+</div>
+<div class="speed-panel">
+<div class="speed-scores">
+<div><b style="--score:92%">92</b>Mobile</div>
+<div><b style="--score:93%">93</b>Desktop</div>
+</div>
+<div class="speed-caption">Lighthouse performance scores out of 100</div>
+<table aria-label="Core Web Vitals from real visits over 28 days">
+<thead><tr><th scope="col">Core Web Vitals</th><th scope="col">Mobile</th><th scope="col">Desktop</th></tr></thead>
+<tbody>
+<tr><th scope="row">Assessment</th><td>Passed</td><td>Passed</td></tr>
+<tr><th scope="row">Loading (LCP)</th><td>1.6 s</td><td>1.2 s</td></tr>
+<tr><th scope="row">Response (INP)</th><td>N/A</td><td>63 ms</td></tr>
+<tr><th scope="row">Layout shift (CLS)</th><td>0</td><td>0.01</td></tr>
+</tbody></table>
+<small>Google PageSpeed Insights · 28 days of real visits to the tested URL. Mobile response data was unavailable.</small>
+<details><summary>More PageSpeed results</summary>
+<p>Both Lighthouse tests scored 100/100 for accessibility, best practices and SEO. Agentic Browsing scored 4/4 on both devices.</p>
+<p>In real visits, the first content appeared in 1.0 s on mobile and 0.8 s on desktop at the 75th percentile. Server response time (TTFB) was unavailable for both.</p>
+</details>
+</div>
+</section>
 <section id="services">
 <div><h2>One strategy for<br><i>your whole store.</i></h2>
 <p>I review any online store and manage Shopify stores directly.</p>
@@ -278,7 +306,7 @@
 <label>Your name *<input maxlength="100" name="contact" autocomplete="name" required pattern=".*\S.*" placeholder="Full name"></label>
 <label>Email (optional for WhatsApp)<input name="email" type="email" autocomplete="email" aria-describedby="email-note" placeholder="you@brand.com"><span id="email-note" role="alert" hidden>Enter your email address to continue by email.</span></label>
 <label>Store URL *<input maxlength="240" name="store" type="url" autocomplete="url" pattern="https?://.+" required placeholder="https://yourstore.com"></label>
-<label>Main goal *<select name="goal" required><option value="">Choose your priority</option><option>Get more orders</option><option>Lower the cost of acquiring customers</option><option>Improve checkout conversion</option><option>Grow organic traffic</option><option>Increase repeat purchases</option><option>Improve profit per order</option><option>Fix tracking issues</option><option>Other</option></select></label>
+<label>Main goal *<select name="goal" required><option value="">Choose your priority</option><option>Get more orders</option><option>Lower the cost of acquiring customers</option><option>Improve store speed</option><option>Improve checkout conversion</option><option>Grow organic traffic</option><option>Increase repeat purchases</option><option>Improve profit per order</option><option>Fix tracking issues</option><option>Other</option></select></label>
 </div>
 <details class="extra"><summary>Add business details (optional)</summary>
 <div class="fields"><label>Brand name<input name="brand" autocomplete="organization" placeholder="Your brand"></label>
@@ -423,6 +451,9 @@ document.querySelectorAll('[data-report]').forEach(link => {
   link.onclick = () => filters[Number(link.dataset.report)].click()
 })
 const form = document.querySelector('#audit-request')
+document.querySelector('#website-optimization a').addEventListener('click', () => {
+  if (!form.elements.goal.value) form.elements.goal.value = 'Improve store speed'
+})
 const draft = form.querySelector('#draft')
 const message = draft.querySelector('textarea')
 const feedback = draft.querySelector('[role=status]')
