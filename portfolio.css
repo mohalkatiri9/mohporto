@@ -398,29 +398,19 @@ main h1{font-size:7.1vw}
 }
 
 /* PageSpeed case study */
-#website-optimization{display:grid;grid-template-columns:45% 50%;gap:5%;align-items:center;background:var(--tint)}
+#website-optimization{background:var(--tint)}
+#website-optimization>div:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:4%;align-items:center;margin-bottom:28px}
+#website-optimization p{margin:0 0 6px}
+.speed-label{grid-column:1/-1}
+#viewer img:not(.full){max-height:65vh;object-fit:contain}
 .speed-label{display:block;margin-bottom:20px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.09em}
 #speed-title{font-size:clamp(40px,4.5vw,82px);text-wrap:balance}
 #website-optimization .caseLink{color:var(--accent)}
-.speed-panel{background:white;min-width:0;border-radius:20px;padding:clamp(20px,2.6vw,52px)}
-.speed-scores{display:flex;text-align:center;font-weight:600}
-.speed-scores div{flex:1}
-.speed-scores b{display:grid;place-items:center;width:clamp(84px,7vw,132px);aspect-ratio:1;margin:0 auto 9px;border-radius:50%;font-size:clamp(32px,3vw,54px);letter-spacing:-.06em;color:var(--accent);background:radial-gradient(closest-side,white 84%,transparent 86%),conic-gradient(var(--accent) var(--score),var(--tint) 0)}
-.speed-caption,.speed-panel small{display:block;font-size:14px;color:#505660;margin:12px 0}
-.speed-caption{text-align:center;margin-bottom:22px}
-.speed-panel table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
-.speed-panel :is(th,td){padding:9px 0;border-bottom:1px solid #dee2e6}
-.speed-panel th:first-child{text-align:left}
-.speed-panel tbody th{font-weight:400}
-.speed-panel tbody tr:first-child td,.speed-panel summary{color:var(--accent);font-weight:600}
-.speed-panel details{border:0}
-.speed-panel summary{padding:6px 0}
-.speed-panel details p{font-size:14px;margin:10px 0 0}
-@media(max-width:900px){
- #website-optimization{grid-template-columns:1fr;gap:26px}
+.speed-reports{gap:14px}
+.speed-reports .shot:first-child{grid-column:auto}
+.speed-reports .shot{padding:10px;border-radius:12px}
+.speed-reports .row{font-size:14px;margin-bottom:8px;gap:6px;flex-wrap:wrap}
+@media(max-width:1100px){
+ #website-optimization>div:first-child{display:block}
  #website-optimization p{max-width:60ch}
-}
-@media(max-width:520px){
- .speed-panel{padding:18px 14px;font-size:clamp(12px,3.5vw,15px)}
- .speed-panel small,.speed-caption{font-size:12px}
 }
