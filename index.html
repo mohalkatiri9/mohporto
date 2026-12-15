@@ -63,13 +63,14 @@
 </div></section>
 <section id="work">
 <div class="row">
-<h2>Campaign <i>results</i></h2>
+<h2>Marketing <i>results</i></h2>
 <div class="filters" role="group" aria-label="Select reporting platform">
 <button aria-pressed="true" aria-controls="sheet-meta"><svg class="mark" aria-hidden="true"><use href="#meta"/></svg>Meta Ads</button>
 <button aria-pressed="false" aria-controls="sheet-ads"><svg class="mark" aria-hidden="true"><use href="#ads"/></svg>Google Ads</button>
 <button aria-pressed="false" aria-controls="sheet-email"><svg class="mark" aria-hidden="true"><use href="#klaviyo"/></svg>Klaviyo</button>
+<button aria-pressed="false" aria-controls="sheet-seo"><svg class="mark" aria-hidden="true"><use href="#search"/></svg>SEO</button>
 </div></div>
-<p>These reports show sales. To estimate profit, I compare store orders with ad spend, product costs and operating expenses.</p>
+<p>Explore sales from ads and email, or see how often shoppers found a site through Google Search.</p>
 <details class="roas-guide">
 <summary>What does return on ad spend (ROAS) mean?</summary>
 <p>A 4× return means the platform credits $4 in sales for every $1 spent on ads, before costs.</p>
@@ -174,6 +175,50 @@
 <img style="aspect-ratio:3260/1044" width="3260" height="1044" loading="lazy" decoding="async" fetchpriority="low" aria-hidden="true" data-src="reports/email-2024.webp" alt="Jan – Dec 2024"><noscript><img width="3260" height="1044" loading="lazy" src="reports/email-2024.webp" alt="Jan – Dec 2024"></noscript>
 </button>
 </div>
+<div class="email-breakdown">
+<div>Klaviyo · Clothing store · June–August</div>
+<h3>Automated emails brought in nearly as much as scheduled campaigns</h3>
+<p>Klaviyo credited email with 31.07% of store revenue. Scheduled campaigns accounted for <b>A$12,242.02</b> and automated emails for <b>A$11,749.56</b>.</p>
+<div class="gallery">
+<button type="button" class="shot">
+<span class="row">Revenue overview<span>Enlarge +</span></span>
+<img width="1428" height="747" loading="lazy" decoding="async" src="reports/klaviyo-overview.png" alt="Klaviyo attributed 31.07% of A$77,210.56 in store revenue to email.">
+</button>
+<button type="button" class="shot">
+<span class="row">Email campaigns<span>Enlarge +</span></span>
+<img width="1429" height="870" loading="lazy" decoding="async" src="reports/klaviyo-campaigns.png" alt="Scheduled campaigns generated A$12,242.02 in attributed revenue.">
+</button>
+<button type="button" class="shot">
+<span class="row">Automated emails<span>Enlarge +</span></span>
+<img width="1429" height="864" loading="lazy" decoding="async" src="reports/klaviyo-flows.png" alt="Automated flows generated A$11,749.56 in attributed revenue.">
+</button>
+<button type="button" class="shot">
+<span class="row">Email engagement<span>Enlarge +</span></span>
+<img width="1429" height="812" loading="lazy" decoding="async" src="reports/klaviyo-deliverability.png" alt="Email open rate of 42.6% and click rate of 2.23%.">
+</button>
+</div>
+</div>
+</div>
+<div class="sheet" id="sheet-seo" hidden>
+<div>Google Search Console · June 2022 – June 2023</div>
+<h3>More people found the site through Google Search</h3>
+<div class="totals">
+<div><b>23.4K</b>Organic clicks</div>
+<div><b>3.19M</b>Search impressions</div>
+<div><b>0.7%</b>Click-through rate</div>
+<div><b>29.4</b>Average position</div>
+</div>
+<div class="insights">
+<p><b>Strategy</b>I fixed indexing issues, improved internal links and published pages around the terms people searched for.</p>
+<p><b>Key insight</b>Clicks and impressions stayed fairly flat in late 2022, then climbed together in early 2023.</p>
+</div>
+<div class="gallery">
+<button type="button" class="shot">
+<span class="row">Organic search performance<span>Enlarge +</span></span>
+<img width="780" height="240" loading="lazy" decoding="async" src="reports/seo-search-console.jpg" alt="Google Search Console shows rising clicks and impressions in early 2023.">
+</button>
+</div>
+<a class="caseLink" href="ecommerce-seo.html">Explore SEO services →</a>
 </div>
 <small>Platforms may count the same order. Avoid adding sales across reports.</small>
 </section>
@@ -429,6 +474,9 @@ viewer.onkeydown = event => {
 const filters = document.querySelectorAll('.filters button')
 filters.forEach(button => {
   button.onclick = () => {
+    const panel = button.getAttribute('aria-controls')
+    document.querySelector('.roas-guide').hidden = !['sheet-meta', 'sheet-ads'].includes(panel)
+    document.querySelector('#work > small').hidden = panel === 'sheet-seo'
     filters.forEach(item => {
       const selected = item === button
       item.setAttribute('aria-pressed', selected)
