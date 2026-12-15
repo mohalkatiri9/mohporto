@@ -204,8 +204,10 @@ main h1{font-size:7.1vw}
 .proof b{display:block;font-weight:520;color:var(--amber);font-size:clamp(26px,4.2vw,80px);letter-spacing:-.06em;line-height:1.3}
 .proof a+a{border-left:1px solid #ffffff40}
 .opening .proof .scroll-cue{display:inline-flex;align-items:center;gap:8px;min-height:28px;font-size:13px}
+.scroll-cue.is-hidden{visibility:hidden;opacity:0;pointer-events:none}
 .scroll-cue svg{color:var(--amber)}
 @media(prefers-reduced-motion:no-preference){
+ .scroll-cue{transition:opacity .18s,visibility .18s}
  .scroll-cue svg{animation:scroll-hint 1.5s ease-in-out 3}
 }
 @keyframes scroll-hint{50%{transform:translateY(5px)}}

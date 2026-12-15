@@ -49,3 +49,13 @@ if (chat && resultsStrip) {
   window.addEventListener('resize', positionChat)
   new ResizeObserver(positionChat).observe(document.body)
 }
+
+const scrollCue = document.querySelector('.scroll-cue')
+if (scrollCue) {
+  function updateScrollCue() {
+    scrollCue.classList.toggle('is-hidden', window.scrollY > 0)
+  }
+  window.addEventListener('scroll', updateScrollCue, {passive: true})
+  window.addEventListener('pageshow', updateScrollCue)
+  updateScrollCue()
+}
