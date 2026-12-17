@@ -1,4 +1,4 @@
-// Local event queue only. No contact or form values are recorded.
+// Send event names and labels to GTM. Keep contact details and form values out of these events.
 function track(event, label) {
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({event, label})
