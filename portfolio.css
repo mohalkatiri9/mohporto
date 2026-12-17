@@ -262,7 +262,8 @@ main h1{font-size:7.1vw}
 #draft a,.alternate a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 #draft button{padding:10px 15px;margin-right:12px}
 .alternate{font-size:14px;margin-top:16px}
-.detail{max-width:1100px;margin:auto}
+.detail{display:block;max-width:1100px;margin:auto;padding-block:5vw}
+@media(max-width:760px){.detail{padding-block:44px}}
 .detail h1{font-size:clamp(40px,6vw,84px);max-width:19ch;line-height:1.04}
 .detail h2{font-size:clamp(26px,3vw,46px);letter-spacing:-.05em;margin-top:32px}
 .detail p{max-width:66ch;margin:16px 0 26px}
