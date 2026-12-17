@@ -338,7 +338,7 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 <img width="780" height="240" loading="lazy" decoding="async" src="/reports/seo-search-console.jpg" alt="Google Search Console menunjukkan kenaikan klik dan tayangan pada awal 2023.">
 </button>
 </div>
-<a class="caseLink" href="/id/jasa-seo/">Lihat jasa SEO →</a>
+<a class="caseLink" href="/id/studi-kasus-seo/">Baca studi kasus SEO →</a>
 </div>
 <div class="sheet" id="website-optimization" hidden>
 <div>Kecepatan situs · Google PageSpeed Insights</div>
@@ -717,6 +717,10 @@ document.querySelectorAll('.info').forEach(button => {
 })
 
 const form = document.querySelector('#audit-request')
+if (new URLSearchParams(location.search).get('audit') === 'seo') {
+  form.querySelector('[name="focus"][value="SEO"]').checked = true
+  if (!form.elements.goal.value) form.elements.goal.value = 'Meningkatkan kunjungan organik'
+}
 document.querySelector('#website-optimization a').addEventListener('click', () => {
   if (!form.elements.goal.value) form.elements.goal.value = 'Mempercepat situs toko'
 })
