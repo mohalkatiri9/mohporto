@@ -499,7 +499,18 @@ main h1{font-size:7.1vw}
 }
 
 /* Language switch between equivalent pages */
-header .language{display:grid;place-items:center;min-width:36px;min-height:36px;color:var(--accent);font-weight:700;border:1px solid #ccd5e5;border-radius:50%}
+header .language{display:flex;align-items:center;gap:6px;min-height:42px;font-size:12px;font-weight:700;color:#59616c}
+header a.language:hover{text-decoration:none}
+header .language:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+html[lang=en] .language [lang=en],html[lang=id] .language [lang=id]{color:var(--accent)}
+.language .track{display:block;width:38px;padding:3px;background:var(--accent);border-radius:20px}
+.language .track::after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:white}
+html[lang=id] .language .track::after{transform:translateX(16px)}
+@media(prefers-reduced-motion:no-preference){
+ .language .track::after{transition:transform .15s ease}
+ html[lang=en] .language:active .track::after{transform:translateX(16px)}
+ html[lang=id] .language:active .track::after{transform:translateX(0)}
+}
 header>.language{margin-left:auto}
 @media(max-width:760px){
  header nav{gap:9px}
@@ -511,4 +522,10 @@ header>.language{margin-left:auto}
  header .logo img{width:64px}
  header{font-size:13px}
  header .cta{padding-inline:10px}
+}
+@media(max-width:370px){
+ header nav{gap:6px}
+ header .language{gap:3px;font-size:11px}
+ header .logo img{width:54px}
+ header .cta{padding-inline:8px}
 }
