@@ -78,3 +78,27 @@ main.seo{display:block;padding:0;--edge:max(6vw,(100vw - 1300px)/2);--space:clam
 .seo .example p+p{margin-top:14px}
 @media(max-width:760px){.seo .seo-paths{grid-template-columns:1fr;gap:18px}}
 .seo .example+.example{margin-top:16px}
+
+.seo>article{width:100%;padding:0}
+.seo .reading{display:block;width:min(88%,820px);margin:auto;padding:clamp(24px,4vw,64px) 0 var(--space)}
+.seo section.reading{width:min(88%,1080px)}
+.seo .reading h1{max-width:21ch;font-size:clamp(39px,5.2vw,74px);text-wrap:balance}
+.seo .reading h1:before{content:"";display:block;background:var(--amber);width:62px;height:6px;border-radius:6px;margin-bottom:22px}
+.seo .reading h2,.seo .local-note h2{font-size:clamp(25px,3vw,36px);line-height:1.2;letter-spacing:-.045em;margin:1.4em 0 .45em}
+.seo .reading p,.seo .local-note p{font-size:clamp(16px,1.4vw,19px);max-width:72ch;line-height:1.78;margin:1.1em 0}
+.seo .reading>p:first-of-type{color:var(--ink);font-size:clamp(18px,1.6vw,22px)}
+.seo .reading .guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px 0}
+.seo .guide-grid a{display:block;border:1px solid #d3deef;padding:clamp(20px,3vw,36px);border-radius:18px;background:white;font-size:clamp(20px,2vw,27px);letter-spacing:-.04em;line-height:1.3}
+.seo .guide-grid a:is(:hover,:focus-visible){background:var(--tint);border-color:var(--accent);text-decoration:none}
+.seo .guide-grid a:after{display:block;content:"→";margin-top:18px}
+.seo .guide-grid span{display:block;color:#3f4954;font-size:16px;letter-spacing:normal;font-weight:450;line-height:1.55;margin-top:12px}
+.seo .reading .read-next{margin-top:36px;padding:22px 0 0;border-top:1px solid #c9d5e6;flex-wrap:wrap}
+.seo .reading label{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid #d5deeb;cursor:pointer}
+.seo .reading input[type=checkbox]{width:22px;height:22px;flex:none;margin:2px 0;accent-color:var(--accent)}
+.seo #check-progress:not([hidden]){display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--tint);border-radius:14px;gap:10px;font-weight:650}
+#check-progress button{padding:9px 18px;font-size:15px}
+.seo .local-note{padding-top:0}
+.seo .local-note h2{margin-top:0}
+.seo .seo-paths:has(+.related){padding-bottom:0}
+.seo .related:has(+.answers){padding-bottom:var(--space)}
+@media(max-width:700px){.seo .reading .guide-grid{grid-template-columns:1fr}.seo .reading .read-next{gap:16px}}

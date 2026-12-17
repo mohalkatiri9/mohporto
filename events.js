@@ -1,14 +1,20 @@
 // Send event names and labels to GTM. Keep contact details and form values out of these events.
 function track(event, label) {
   window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({event, label})
+  window.dataLayer.push({
+    event, label,
+    page_language: document.documentElement.lang,
+    page_path: location.pathname,
+    contact_method: event === 'audit_handoff' ? label : null
+  })
 }
 document.addEventListener('click', event => {
   const link = event.target.closest('a,button')
   if (!link) return
   if (link.matches('a[href^="https://wa.me/"]')) track('whatsapp_click', link.closest('section,footer')?.id || 'floating')
   if (link.matches('.filters button')) track('results_tab', link.getAttribute('aria-controls'))
-  if (link.matches('a[href$="#audit"]')) track('audit_click', 'free-audit')
+  if (link.matches('a[href^="mailto:"]')) track('email_click', link.closest('footer') ? 'footer' : 'page')
+  if (link.matches('a[href$="#audit"],a[href$="#audit-request"]')) track('audit_click', 'free-audit')
 })
 const chat = document.querySelector('.chat')
 if (chat && 'IntersectionObserver' in window) {
@@ -59,3 +65,13 @@ if (scrollCue) {
   window.addEventListener('pageshow', updateScrollCue)
   updateScrollCue()
 }
+
+// One start per page visit. A draft handoff is not proof that a message arrived.
+const auditRequest = document.querySelector('#audit-request')
+if (auditRequest) {
+  auditRequest.addEventListener('input', () => {
+    track('audit_form_start', auditRequest.closest('.seo') ? 'seo' : 'marketing')
+  }, {once:true})
+}
+const casePage = location.pathname.match(/^\/(?:id\/studi-kasus-(seo|google-ads|meta-ads|klaviyo)\/(?:index\.html)?|(meta|google|klaviyo)-results(?:\.html)?\/?)$/)
+if (casePage) track('case_study_view', (casePage[1] || casePage[2]).replace(/-ads$/, ''))
