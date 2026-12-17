@@ -4,8 +4,8 @@
   const recipient = 'alkatiri.mohammad@gmail.com'
   form.innerHTML = `
     <div class="fields">
-      <label>Nama *<input name="contact" autocomplete="name" required maxlength="80" pattern=".*\\S.*" placeholder="Nama Anda"></label>
-      <label>Alamat situs *<input name="website" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="contoh.com"></label>
+      <label>Nama Anda *<input name="contact" autocomplete="name" required maxlength="80" pattern=".*\\S.*" placeholder="Nama Anda"></label>
+      <label>Alamat situs *<input name="website" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="tokoanda.com"></label>
       <label>Target pasar <span>(opsional)</span><input name="area" maxlength="80" placeholder="Misalnya, Jawa atau seluruh Indonesia"></label>
     </div>
     <label>Apa yang ingin Anda perbaiki? <span>(opsional)</span><textarea name="issue" rows="2" maxlength="400" placeholder="Misalnya, produk sulit ditemukan di Google"></textarea></label>
@@ -18,10 +18,10 @@
     <small>Cek dulu pesannya, lalu tekan Kirim di aplikasi Anda. Jangan sertakan kata sandi atau data pelanggan.</small>
     <div class="send"><button type="submit">Lanjut ke WhatsApp →</button></div>
     <div id="draft" hidden>
-      <label>Draf permintaan<textarea readonly rows="6"></textarea></label>
-      <button type="button">Salin draf</button>
+      <label>Pesan Anda<textarea readonly rows="6"></textarea></label>
+      <button type="button">Salin pesan</button>
       <span role="status"></span>
-      <span>Jika aplikasi tidak terbuka, kirim draf ke <a href="mailto:${recipient}">${recipient}</a>.</span>
+      <span>Kalau aplikasinya tidak terbuka, salin pesan ini dan kirim ke <a href="mailto:${recipient}">${recipient}</a>.</span>
     </div>`
 
   const {area, website, email, via} = form.elements
@@ -54,7 +54,7 @@
       if (!/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(site.hostname) ||
           site.username || site.password || /\s/.test(raw)) throw new Error()
     } catch {
-      website.setCustomValidity('Masukkan alamat situs yang valid, misalnya contoh.com.')
+      website.setCustomValidity('Cek lagi alamat situs Anda. Contoh yang benar adalah tokoanda.com.')
       website.reportValidity()
       return
     }
@@ -85,10 +85,10 @@
   draft.querySelector('button').onclick = async () => {
     try {
       await navigator.clipboard.writeText(message.value)
-      feedback.textContent = 'Draf disalin.'
+      feedback.textContent = 'Pesan sudah disalin.'
     } catch {
       message.select()
-      feedback.textContent = 'Teks dipilih. Gunakan fitur Salin di perangkat Anda.'
+      feedback.textContent = 'Teks sudah dipilih. Tekan Salin di perangkat Anda.'
     }
   }
 })()
