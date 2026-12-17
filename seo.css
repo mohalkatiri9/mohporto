@@ -102,3 +102,10 @@ main.seo{display:block;padding:0;--edge:max(6vw,(100vw - 1300px)/2);--space:clam
 .seo .seo-paths:has(+.related){padding-bottom:0}
 .seo .related:has(+.answers){padding-bottom:var(--space)}
 @media(max-width:700px){.seo .reading .guide-grid{grid-template-columns:1fr}.seo .reading .read-next{gap:16px}}
+.seo .speed-case{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 6%;background:var(--tint)}
+.seo .speed-case p{max-width:68ch;font-size:16px;line-height:1.6;margin:6px 0 0}
+.seo .speed-case a{flex:none;font-size:16px}
+.audit-list{list-style:none;padding:0;margin:24px 0}
+.audit-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #c6d5ed;font-size:16px}
+.audit-list li:before{content:"✓";color:var(--accent);font-weight:750}
+@media(max-width:760px){.seo .speed-case{display:grid;gap:12px}}

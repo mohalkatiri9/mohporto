@@ -26,7 +26,7 @@ if (chat && 'IntersectionObserver' in window) {
     }
     chat.hidden = visible.size > 0
   })
-  document.querySelectorAll('#audit, .closing, #contact').forEach(element => observer.observe(element))
+  document.querySelectorAll('#audit, .closing, #contact, .seo .numbers, .seo .speed-case').forEach(element => observer.observe(element))
   const comparison = document.querySelector('#compare table')
   if (comparison) {
     const compact = matchMedia('(max-width: 900px)')
@@ -75,3 +75,51 @@ if (auditRequest) {
 }
 const casePage = location.pathname.match(/^\/(?:id\/studi-kasus-(seo|google-ads|meta-ads|klaviyo)\/(?:index\.html)?|(meta|google|klaviyo)-results(?:\.html)?\/?)$/)
 if (casePage) track('case_study_view', (casePage[1] || casePage[2]).replace(/-ads$/, ''))
+
+const siteMenu = document.querySelector('#site-menu')
+if (siteMenu) {
+  siteMenu.addEventListener('click', e => {
+    if (e.target.closest('a')) siteMenu.hidePopover()
+  })
+  matchMedia('(min-width: 981px)').addEventListener('change', e => {
+    if (e.matches && siteMenu.matches(':popover-open')) siteMenu.hidePopover()
+  })
+}
+
+// Carry service intent into the editable form, never personal data into the URL.
+if (auditRequest?.elements.goal) {
+  const fields = auditRequest.elements
+  const id = document.documentElement.lang === 'id'
+  const service = new URLSearchParams(location.search).get('audit')
+  const choices = new Map([
+    ['meta', 'Meta Ads'], ['google', 'Google Ads'], ['klaviyo', 'Klaviyo'],
+    ['seo', 'SEO'], ['shopify', id ? 'Toko dan pembayaran' : 'Store and checkout']
+  ])
+  const focusBoxes = [...fields.focus]
+  const focusNote = auditRequest.querySelector('.selected-focus')
+  function showSelection() {
+    const selected = focusBoxes.filter(box => box.checked).map(box => box.value)
+    focusNote.hidden = !selected.length
+    focusNote.textContent = (id ? 'Fokus audit · ' : 'Audit focus · ') + selected.join(', ')
+    if (selected.length) {
+      const edit = document.createElement('button')
+      edit.type = 'button'
+      edit.textContent = id ? 'Ubah' : 'Edit'
+      edit.onclick = () => {
+        auditRequest.querySelector('.extra').open = true
+        focusBoxes.find(box => box.checked)?.focus()
+      }
+      focusNote.append(edit)
+    }
+  }
+  if (choices.has(service)) {
+    focusBoxes.find(box => box.value === choices.get(service)).checked = true
+    if (service === 'shopify') fields.platform.value = 'Shopify'
+    if (service === 'seo') fields.goal.value = id ? 'Menambah kunjungan dari pencarian Google' : 'Grow organic traffic'
+    const language = document.querySelector('header .language')
+    language.href = language.pathname + '?audit=' + service + '#audit'
+  }
+  focusBoxes.forEach(box => box.addEventListener('change', showSelection))
+  window.addEventListener('pageshow', showSelection)
+  showSelection()
+}

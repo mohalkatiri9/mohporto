@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#audit-request')
   const source = document.querySelector('link[rel="canonical"]').href
+  const city = form.dataset.city
   const recipient = 'alkatiri.mohammad@gmail.com'
   form.innerHTML = `
     <div class="fields">
@@ -64,6 +65,7 @@
       'Halo Mohammad, saya ' + data.get('contact').trim() + '. Saya mau minta audit SEO gratis.',
       'Situs: ' + site.href
     ]
+    if (city) lines.push('Fokus audit: SEO ' + city)
     for (const [field, label] of [['area','Target pasar'], ['issue','Kendala SEO'], ['email','Email']]) {
       const value = data.get(field)?.trim()
       if (value) lines.push(label + ': ' + value)
