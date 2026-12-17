@@ -71,3 +71,10 @@ main.seo{display:block;padding:0;--edge:max(6vw,(100vw - 1300px)/2);--space:clam
 @media(min-width:620px) and (max-width:980px){
  .seo #audit-request .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.seo .seo-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:0}
+.seo .seo-paths a{border-top:2px solid var(--accent);padding-top:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.35}
+.seo .seo-paths span{display:block;font-size:15px;color:#3f4954;font-weight:450;line-height:1.55;margin-top:7px}
+.seo .example p+p{margin-top:14px}
+@media(max-width:760px){.seo .seo-paths{grid-template-columns:1fr;gap:18px}}
+.seo .example+.example{margin-top:16px}
