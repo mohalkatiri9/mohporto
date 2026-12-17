@@ -532,3 +532,9 @@ header>.language{margin-left:auto}
 }
 .credit{display:block;font-size:15px;line-height:1.6;margin:18px 0;color:#505961}
 .credit a{font-weight:650;color:var(--accent)}
+
+.skip-link{position:fixed;z-index:9999;top:12px;left:12px;transform:translateY(-160%);background:#fff;color:#073da5;border:2px solid;padding:12px 18px;border-radius:10px;font-weight:700}
+.skip-link:focus{transform:none}
+#main-content:focus{outline:none}
+.original-report{display:block;cursor:zoom-in}
+.original-report:focus-visible{outline:3px solid var(--accent);outline-offset:4px}

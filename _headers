@@ -1,0 +1,32 @@
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/reports/*
+  Cache-Control: public, max-age=604800
+/covers/*
+  Cache-Control: public, max-age=86400
+/portfolio.css
+  Cache-Control: public, max-age=86400
+/seo.css
+  Cache-Control: public, max-age=86400
+/events.js
+  Cache-Control: public, max-age=86400
+/checklist.js
+  Cache-Control: public, max-age=86400
+/seo-audit.js
+  Cache-Control: public, max-age=86400
+/moh.svg
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/ecommerce-journey.svg
+  Cache-Control: public, max-age=86400
+/avatar-1254.avif
+  Cache-Control: public, max-age=86400
+/avatar-400.avif
+  Cache-Control: public, max-age=86400
+/avatar-540.avif
+  Cache-Control: public, max-age=86400
+/avatar-640.avif
+  Cache-Control: public, max-age=86400
+/avatar-900.avif
+  Cache-Control: public, max-age=86400

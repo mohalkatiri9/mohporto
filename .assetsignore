@@ -1,0 +1,13 @@
+.git/
+.agents/
+.wrangler/
+node_modules/
+wrangler.jsonc
+CNAME
+.nojekyll
+avatar-*.webp
+mohammad.png
+trail.png
+reports/email-*.png
+reports/google-*.png
+reports/meta-*.png
