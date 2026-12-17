@@ -6,16 +6,16 @@
     <div class="fields">
       <label>Nama *<input name="contact" autocomplete="name" required maxlength="80" pattern=".*\\S.*" placeholder="Nama Anda"></label>
       <label>Alamat situs *<input name="website" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="contoh.com"></label>
-      <label>Target pasar <span>(opsional)</span><input name="area" maxlength="80" placeholder="Contoh, Jawa atau seluruh Indonesia"></label>
+      <label>Target pasar <span>(opsional)</span><input name="area" maxlength="80" placeholder="Misalnya, Jawa atau seluruh Indonesia"></label>
     </div>
-    <label>Kendala SEO <span>(opsional)</span><textarea name="issue" rows="2" maxlength="400" placeholder="Misalnya, produk sulit ditemukan di Google"></textarea></label>
+    <label>Apa yang ingin Anda perbaiki? <span>(opsional)</span><textarea name="issue" rows="2" maxlength="400" placeholder="Misalnya, produk sulit ditemukan di Google"></textarea></label>
     <fieldset class="delivery">
-      <legend>Kirim permintaan lewat</legend>
+      <legend>Mau kirim lewat mana?</legend>
       <label><input name="via" type="radio" value="whatsapp" checked> WhatsApp</label>
       <label><input name="via" type="radio" value="email"> Email</label>
     </fieldset>
     <label hidden>Email Anda *<input name="email" type="email" autocomplete="email" maxlength="180" disabled placeholder="nama@contoh.com"></label>
-    <small>Periksa draf dan tekan Kirim di aplikasi pilihan Anda. Jangan sertakan kata sandi atau data pelanggan.</small>
+    <small>Cek dulu pesannya, lalu tekan Kirim di aplikasi Anda. Jangan sertakan kata sandi atau data pelanggan.</small>
     <div class="send"><button type="submit">Lanjut ke WhatsApp →</button></div>
     <div id="draft" hidden>
       <label>Draf permintaan<textarea readonly rows="6"></textarea></label>
@@ -61,7 +61,7 @@
 
     const data = new FormData(form)
     const lines = [
-      'Halo Mohammad, saya ' + data.get('contact').trim() + '. Saya ingin meminta audit SEO gratis.',
+      'Halo Mohammad, saya ' + data.get('contact').trim() + '. Saya mau minta audit SEO gratis.',
       'Situs: ' + site.href
     ]
     for (const [field, label] of [['area','Target pasar'], ['issue','Kendala SEO'], ['email','Email']]) {
