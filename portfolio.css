@@ -497,3 +497,18 @@ main h1{font-size:7.1vw}
  #compare tbody tr td:nth-child(n)::before{content:"Separate agencies";display:block;position:static;transform:none;width:auto;height:auto;background:none;text-align:left;color:inherit;font:600 12px/1.5 "Plus Jakarta Sans";margin-bottom:4px}
  #compare tbody tr td:nth-child(2)::before{content:"With me";color:var(--amber)}
 }
+
+/* Language switch between equivalent pages */
+header .language{display:grid;place-items:center;min-width:36px;min-height:36px;color:var(--accent);font-weight:700;border:1px solid #ccd5e5;border-radius:50%}
+header>.language{margin-left:auto}
+@media(max-width:760px){
+ header nav{gap:9px}
+ header .cta{padding-inline:13px}
+ html[lang=id] #compare tbody tr td:nth-child(3)::before{content:"Beberapa agensi"}
+ html[lang=id] #compare tbody tr td:nth-child(2)::before{content:"Bersama saya"}
+}
+@media(max-width:390px){
+ header .logo img{width:64px}
+ header{font-size:13px}
+ header .cta{padding-inline:10px}
+}
