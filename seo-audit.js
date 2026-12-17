@@ -6,8 +6,7 @@
     <div class="fields">
       <label>Nama *<input name="contact" autocomplete="name" required maxlength="80" pattern=".*\\S.*" placeholder="Nama Anda"></label>
       <label>Alamat situs *<input name="website" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="contoh.com"></label>
-      <label>Target lokasi<input name="area" maxlength="80" placeholder="Kota atau wilayah"></label>
-      <label>Kata kunci <span>(opsional)</span><input name="keywords" maxlength="150" placeholder="Misalnya, tas kerja kulit"></label>
+      <label>Target pasar <span>(opsional)</span><input name="area" maxlength="80" placeholder="Contoh, Jawa atau seluruh Indonesia"></label>
     </div>
     <label>Kendala SEO <span>(opsional)</span><textarea name="issue" rows="2" maxlength="400" placeholder="Misalnya, produk sulit ditemukan di Google"></textarea></label>
     <fieldset class="delivery">
@@ -65,7 +64,7 @@
       'Halo Mohammad, saya ' + data.get('contact').trim() + '. Saya ingin meminta audit SEO gratis.',
       'Situs: ' + site.href
     ]
-    for (const [field, label] of [['area','Target lokasi'], ['keywords','Kata kunci'], ['issue','Kendala SEO'], ['email','Email']]) {
+    for (const [field, label] of [['area','Target pasar'], ['issue','Kendala SEO'], ['email','Email']]) {
       const value = data.get(field)?.trim()
       if (value) lines.push(label + ': ' + value)
     }

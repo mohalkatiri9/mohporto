@@ -63,7 +63,7 @@ main.seo{display:block;padding:0;--edge:max(6vw,(100vw - 1300px)/2);--space:clam
 .seo #audit-request .delivery{margin:0 0 8px;flex-wrap:wrap;row-gap:0}
 .seo #audit-request small{margin:0 0 14px}
 .seo #audit-request label span{color:#575f68;font-weight:400}
-.seo #audit-request .fields label:last-child{grid-column:auto}
+.seo #audit-request .fields label:last-child{grid-column:1/-1}
 .seo .audit-copy p:last-child{font-size:15px;margin-bottom:0}
 @media(max-width:1050px){
  .seo #audit-request .fields{grid-template-columns:1fr}
