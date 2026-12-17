@@ -606,3 +606,4 @@ header>.language{margin-left:auto}
  .opening article p{font-size:14px;line-height:1.32}
  .opening main>img{min-height:80px;flex-basis:80px}
 }
+.compare-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
