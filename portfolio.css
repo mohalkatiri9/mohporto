@@ -92,6 +92,7 @@ input,textarea{display:block;width:100%;background:transparent;color:inherit;bor
 #audit summary span{background:var(--accent);color:white;font-size:12px;border-radius:50%;flex:none;width:30px;text-align:center;line-height:30px}
 #audit details p{margin:0 0 20px 42px;font-size:16px;max-width:47ch}
 #audit .intro{margin-top:0}
+#audit .audit-target{display:block;scroll-margin-top:24px}
 #audit{align-items:flex-start}
 #audit-request{background:white;border:1px solid #d6e0ef;box-shadow:0 10px 36px #1834670a;border-radius:22px;padding:clamp(20px,2.4vw,42px);width:50%;font-size:14px}
 #audit-request h3{margin:0;font-size:clamp(26px,2.4vw,42px);letter-spacing:-.05em;line-height:1.1}
@@ -216,6 +217,7 @@ dialog p{font-size:15px}
 #viewer{width:96vw;max-width:96vw;padding:14px;border-radius:14px;background:white}
 #viewer .row{gap:8px;flex-wrap:wrap}
 #viewer button{padding:10px 15px;font-size:14px}
+#viewer button[hidden]{display:none}
 #viewer h3{margin:0;font-size:16px;font-weight:550}
 #viewport{max-height:65vh;overflow:auto;margin:14px 0;overscroll-behavior:contain}
 #viewer img{cursor:zoom-in}
@@ -339,7 +341,6 @@ main h1{font-size:7.1vw}
 .chat{background:var(--ink)}
 .chat:hover{background:var(--accent)}
 .quick svg{width:22px;height:22px}
-.shot img[data-src]{visibility:hidden}
 
 /* Let the hero fill the space between navigation and results.
    The grid can grow when text wraps or visitors enlarge their fonts. */
@@ -456,6 +457,10 @@ main h1{font-size:7.1vw}
 .roas-guide,#website-optimization p,.clothing-note p{font-size:15px;max-width:76ch;margin:14px 0 0}
 .clothing-note{margin-top:12px}
 .clothing-note p{margin:0 0 14px}
+/* Keep offscreen slides out of the initial layout while the gallery starts. */
+@media (scripting:enabled){
+ .gallery:not(.ready) .shot ~ .shot{display:none}
+}
 .shot[hidden]{display:none}
 .gallery{max-width:1040px;margin:auto;touch-action:pan-y pinch-zoom}
 .gallery .shot img{max-height:380px;object-fit:contain}

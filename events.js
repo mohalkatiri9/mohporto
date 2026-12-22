@@ -14,7 +14,7 @@ document.addEventListener('click', event => {
   if (link.matches('a[href^="https://wa.me/"]')) track('whatsapp_click', link.closest('section,footer')?.id || 'floating')
   if (link.matches('.filters button')) track('results_tab', link.getAttribute('aria-controls'))
   if (link.matches('a[href^="mailto:"]')) track('email_click', link.closest('footer') ? 'footer' : 'page')
-  if (link.matches('a[href$="#audit"],a[href$="#audit-request"]')) track('audit_click', 'free-audit')
+  if (link.matches('a[href$="#audit"],a[href*="#audit-"]')) track('audit_click', 'free-audit')
 })
 const chat = document.querySelector('.chat')
 if (chat && 'IntersectionObserver' in window) {
@@ -90,7 +90,9 @@ if (siteMenu) {
 if (auditRequest?.elements.goal) {
   const fields = auditRequest.elements
   const id = document.documentElement.lang === 'id'
-  const service = new URLSearchParams(location.search).get('audit')
+  // Keep previously shared ?audit= links working as well as the section links.
+  const service = location.hash.match(/^#audit-(meta|google|klaviyo|seo|shopify)$/)?.[1]
+    || new URLSearchParams(location.search).get('audit')
   const choices = new Map([
     ['meta', 'Meta Ads'], ['google', 'Google Ads'], ['klaviyo', 'Klaviyo'],
     ['seo', 'SEO'], ['shopify', id ? 'Toko dan pembayaran' : 'Store and checkout']
@@ -117,7 +119,7 @@ if (auditRequest?.elements.goal) {
     if (service === 'shopify') fields.platform.value = 'Shopify'
     if (service === 'seo') fields.goal.value = id ? 'Menambah kunjungan dari pencarian Google' : 'Grow organic traffic'
     const language = document.querySelector('header .language')
-    language.href = language.pathname + '?audit=' + service + '#audit'
+    language.href = language.pathname + '#audit-' + service
   }
   focusBoxes.forEach(box => box.addEventListener('change', showSelection))
   window.addEventListener('pageshow', showSelection)
