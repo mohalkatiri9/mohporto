@@ -30,3 +30,7 @@
   Cache-Control: public, max-age=86400
 /avatar-900.avif
   Cache-Control: public, max-age=86400
+/guides.css
+  Cache-Control: public, max-age=86400
+/seo-calculator.js
+  Cache-Control: public, max-age=86400
