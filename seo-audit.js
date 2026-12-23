@@ -16,7 +16,7 @@
       <label><input name="via" type="radio" value="email"> Email</label>
     </fieldset>
     <label hidden>Email Anda *<input name="email" type="email" autocomplete="email" maxlength="180" disabled placeholder="nama@contoh.com"></label>
-    <small>Cek dulu pesannya, lalu tekan Kirim di aplikasi Anda. Jangan sertakan kata sandi atau data pelanggan.</small>
+    <small>Saat Anda menekan Lanjut, draf dibuka di aplikasi pilihan Anda. Periksa lalu tekan Kirim. Jangan sertakan kata sandi atau data pelanggan. <a href="/id/privasi/" target="_blank" rel="noopener noreferrer" aria-label="Privasi (tab baru)">Privasi</a></small>
     <div class="send"><button type="submit">Lanjut ke WhatsApp →</button></div>
     <div id="draft" hidden>
       <label>Pesan Anda<textarea readonly rows="6"></textarea></label>

@@ -96,6 +96,7 @@ input,textarea{display:block;width:100%;background:transparent;color:inherit;bor
 #audit{align-items:flex-start}
 #audit-request{background:white;border:1px solid #d6e0ef;box-shadow:0 10px 36px #1834670a;border-radius:22px;padding:clamp(20px,2.4vw,42px);width:50%;font-size:14px}
 #audit-request h3{margin:0;font-size:clamp(26px,2.4vw,42px);letter-spacing:-.05em;line-height:1.1}
+#audit-request small a{color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #audit-request small{margin:8px 0 18px;color:#505660;max-width:none;font-size:13px}
 .fields,.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 #audit-request label,legend{display:block;font-weight:550;min-width:0}
@@ -535,7 +536,8 @@ header>.language{margin-left:auto}
  header .logo img{width:54px}
  header .cta{padding-inline:8px}
 }
-.credit{display:block;font-size:15px;line-height:1.6;margin:18px 0;color:#505961}
+.credit{display:block;text-wrap:balance;font-size:15px;line-height:1.6;margin:18px 0;color:#505961}
+.credit time{white-space:nowrap}
 .credit a{font-weight:650;color:var(--accent)}
 
 .skip-link{position:fixed;z-index:9999;top:12px;left:12px;transform:translateY(-160%);background:#fff;color:#073da5;border:2px solid;padding:12px 18px;border-radius:10px;font-weight:700}

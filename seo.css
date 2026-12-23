@@ -29,7 +29,7 @@ main.seo{display:block;padding:0;--edge:max(6vw,(100vw - 1300px)/2);--space:clam
 .seo h3{font-size:clamp(21px,1.7vw,28px);line-height:1.25;letter-spacing:-.04em;margin:24px 0 12px}
 .seo .example{background:var(--tint);grid-template-columns:1fr 2fr;border:0}
 .seo .example h3{margin:0;color:var(--accent)}
-.seo .example a{display:inline-block;margin-top:12px}
+.seo .example>div>a{display:inline-block;margin-top:12px}
 .seo #faq{padding-top:0;align-items:start;grid-template-columns:2fr 3fr}
 .seo #faq>div{width:auto;margin:0}
 .seo summary{font-size:18px;font-weight:650}
@@ -109,3 +109,18 @@ main.seo{display:block;padding:0;--edge:max(6vw,(100vw - 1300px)/2);--space:clam
 .audit-list li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #c6d5ed;font-size:16px}
 .audit-list li:before{content:"✓";color:var(--accent);font-weight:750}
 @media(max-width:760px){.seo .speed-case{display:grid;gap:12px}}
+.seo .reading a{overflow-wrap:anywhere}
+.seo .intro+#analisis{padding-top:0}
+.seo .numbers+#faq{padding-top:var(--space)}
+.seo .example>div{min-width:0}
+.seo .visit-table{width:100%;border-collapse:collapse;font-size:clamp(14px,1.25vw,17px);line-height:1.55}
+.seo .visit-table :is(caption,th,td){text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #c3d3ea}
+.seo .visit-table caption{padding:0 0 14px;color:#3f4954;font-size:15px}
+.seo .visit-table thead{color:var(--accent)}
+@media(max-width:640px){
+ .seo .visit-table{table-layout:fixed;font-size:13px;overflow-wrap:anywhere}
+ .seo .visit-table :is(th,td){padding:10px 3px}
+ .seo .visit-table th:last-child{width:37%}
+ .seo .reading .budget-table th:first-child{width:28%}
+ .seo .reading .budget-table th:last-child{width:22%}
+}
