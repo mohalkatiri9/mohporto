@@ -36,6 +36,10 @@
   Cache-Control: public, max-age=86400
 /seo-roi.js
   Cache-Control: public, max-age=86400
+/catatan-seo.csv
+  Content-Type: text/csv; charset=UTF-8
+  Content-Disposition: attachment; filename="catatan-seo.csv"
+  X-Robots-Tag: noindex
 /lembar-kerja-seo.xlsx
   Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
   Content-Disposition: attachment; filename="lembar-kerja-seo.xlsx"
