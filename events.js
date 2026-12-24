@@ -1,20 +1,42 @@
 // Send event names and labels to GTM. Keep contact details and form values out of these events.
-function track(event, label) {
+function track(event, label, position = null, method = null) {
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push({
     event, label,
     page_language: document.documentElement.lang,
     page_path: location.pathname,
-    contact_method: event === 'audit_handoff' ? label : null
+    // Reset both fields so GTM won't attach the previous click to a later event.
+    cta_position: event === 'audit_handoff' ? 'audit_form' : position,
+    contact_method: event === 'audit_handoff' ? label : method
   })
 }
+
+// The article shortcut moves into the text on small screens.
+function contactPosition(link) {
+  if (link.dataset.ctaPosition) return link.dataset.ctaPosition
+  if (link.matches('.chat')) {
+    return link.closest('.article-contact') && matchMedia('(max-width: 980px)').matches
+      ? 'article' : 'floating'
+  }
+  if (link.closest('header, #site-menu')) return 'header'
+  if (link.closest('footer')) return 'contact'
+  if (link.closest('.intro, .hero')) return 'intro'
+  if (link.closest('.closing')) return 'closing'
+  if (link.closest('section.reading')) return 'profile'
+  if (link.closest('#audit-request')) return 'audit_form'
+  return link.closest('section')?.id || 'page'
+}
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a,button')
   if (!link) return
-  if (link.matches('a[href^="https://wa.me/"]')) track('whatsapp_click', link.closest('section,footer')?.id || (link.closest('.article-contact') ? 'article' : 'floating'))
+  if (link.matches('a[href^="https://wa.me/"]')) {
+    const position = contactPosition(link)
+    track('whatsapp_click', position, position, 'whatsapp')
+  }
   if (link.matches('.filters button')) track('results_tab', link.getAttribute('aria-controls'))
-  if (link.matches('a[href^="mailto:"]')) track('email_click', link.closest('footer') ? 'footer' : 'page')
-  if (link.matches('a[href$="#audit"],a[href*="#audit-"]')) track('audit_click', 'free-audit')
+  if (link.matches('a[href^="mailto:"]')) track('email_click', link.closest('footer') ? 'footer' : 'page', contactPosition(link), 'email')
+  if (link.matches('a[href$="#audit"],a[href*="#audit-"]')) track('audit_click', 'free-audit', contactPosition(link))
 })
 const chat = document.querySelector('.chat')
 if (chat && 'IntersectionObserver' in window) {
@@ -81,7 +103,7 @@ const auditRequest = document.querySelector('#audit-request')
 if (auditRequest) {
   auditRequest.addEventListener('input', () => {
     const isSeo = auditRequest.dataset.service ? auditRequest.dataset.service === 'SEO' : auditRequest.closest('.seo')
-    track('audit_form_start', isSeo ? 'seo' : 'marketing')
+    track('audit_form_start', isSeo ? 'seo' : 'marketing', 'audit_form')
   }, {once:true})
 }
 const casePage = location.pathname.match(/^\/(?:id\/studi-kasus-(seo|google-ads|meta-ads|klaviyo)\/(?:index\.html)?|(meta|google|klaviyo)-results(?:\.html)?\/?)$/)

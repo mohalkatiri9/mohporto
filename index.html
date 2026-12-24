@@ -448,7 +448,7 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
   <li>A results report with next steps</li>
 </ul>
 <strong>Custom quote</strong>
-<a href="https://wa.me/62881080120622?text=Hi%20Mohammad%2C%20I%27d%20like%20a%20quote%20for%20one%20service.%20Can%20we%20discuss%20my%20store%3F">Ask for a service quote →</a>
+<a data-cta-position="plan_service" href="https://wa.me/62881080120622?text=Hi%20Mohammad%2C%20I%27d%20like%20a%20quote%20for%20one%20service.%20Can%20we%20discuss%20my%20store%3F">Ask for a service quote →</a>
 </div>
 <div>
 <h3>360° Marketing Management</h3>
@@ -460,7 +460,7 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
   <li>Advice on where to invest next</li>
 </ul>
 <strong>Custom quote · Ongoing support</strong>
-<a href="https://wa.me/62881080120622?text=Hi%20Mohammad%2C%20could%20we%20discuss%20a%20quote%20for%20360%C2%B0%20marketing%20management%20for%20my%20store%3F">Discuss 360° management →</a>
+<a data-cta-position="plan_360" href="https://wa.me/62881080120622?text=Hi%20Mohammad%2C%20could%20we%20discuss%20a%20quote%20for%20360%C2%B0%20marketing%20management%20for%20my%20store%3F">Discuss 360° management →</a>
 </div>
 </div>
 <p class="pricing">For a custom quote, send your store link and goal on WhatsApp.</p>
@@ -592,7 +592,7 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 <div class="footer-base"><span>© 2026 Mohammad Alkatiri</span><a href="#top">Back to top ↑</a></div>
 <div class="street"><img src="ecommerce-journey.svg?v=20261224.2" loading="lazy" decoding="async" width="1440" height="308" alt=""></div>
 </footer>
-<script defer src="events.js?v=20261224.2"></script>
+<script defer src="events.js?v=20261224.3"></script>
 <script>
 const viewer = document.querySelector('#viewer')
 const viewport = viewer.querySelector('#viewport')
@@ -761,12 +761,13 @@ form.onsubmit = event => {
   }
   lines.push('', data.get('contact').trim())
   if (data.get('email')) lines.push(data.get('email'))
+  lines.push('Source page: ' + document.querySelector('link[rel="canonical"]').href)
   message.value = lines.join('\n')
   feedback.textContent = ''
   draft.hidden = false
   draft.scrollIntoView({block:'nearest'})
   const body = encodeURIComponent(message.value)
-  track('audit_handoff', viaEmail ? 'email' : 'whatsapp')
+  window.track?.('audit_handoff', viaEmail ? 'email' : 'whatsapp')
   const destination = viaEmail
     ? 'mailto:alkatiri.mohammad@gmail.com?subject=Free%20marketing%20audit&body=' + body
     : 'https://wa.me/62881080120622?text=' + body

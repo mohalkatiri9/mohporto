@@ -41,6 +41,8 @@
   const draft = form.querySelector('#draft')
   const message = draft.querySelector('textarea')
   const feedback = draft.querySelector('[role=status]')
+  if (form.dataset.issueExample) form.elements.issue.placeholder = form.dataset.issueExample
+  if (form.dataset.areaExample) area.placeholder = form.dataset.areaExample
   area.defaultValue = form.dataset.location || ''
 
   function syncChannel() {
