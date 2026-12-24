@@ -77,7 +77,8 @@ if (scrollCue) {
 const auditRequest = document.querySelector('#audit-request')
 if (auditRequest) {
   auditRequest.addEventListener('input', () => {
-    track('audit_form_start', auditRequest.closest('.seo') ? 'seo' : 'marketing')
+    const isSeo = auditRequest.dataset.service ? auditRequest.dataset.service === 'SEO' : auditRequest.closest('.seo')
+    track('audit_form_start', isSeo ? 'seo' : 'marketing')
   }, {once:true})
 }
 const casePage = location.pathname.match(/^\/(?:id\/studi-kasus-(seo|google-ads|meta-ads|klaviyo)\/(?:index\.html)?|(meta|google|klaviyo)-results(?:\.html)?\/?)$/)
