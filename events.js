@@ -11,7 +11,7 @@ function track(event, label) {
 document.addEventListener('click', event => {
   const link = event.target.closest('a,button')
   if (!link) return
-  if (link.matches('a[href^="https://wa.me/"]')) track('whatsapp_click', link.closest('section,footer')?.id || 'floating')
+  if (link.matches('a[href^="https://wa.me/"]')) track('whatsapp_click', link.closest('section,footer')?.id || (link.closest('.article-contact') ? 'article' : 'floating'))
   if (link.matches('.filters button')) track('results_tab', link.getAttribute('aria-controls'))
   if (link.matches('a[href^="mailto:"]')) track('email_click', link.closest('footer') ? 'footer' : 'page')
   if (link.matches('a[href$="#audit"],a[href*="#audit-"]')) track('audit_click', 'free-audit')
@@ -19,27 +19,34 @@ document.addEventListener('click', event => {
 const chat = document.querySelector('.chat')
 if (chat && 'IntersectionObserver' in window) {
   const visible = new Set()
+  const inlineChat = chat.closest('.article-contact') && matchMedia('(max-width: 980px)')
+  function updateChat() {
+    chat.hidden = !inlineChat?.matches && visible.size > 0
+  }
+  inlineChat?.addEventListener('change', updateChat)
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) visible.add(entry.target)
       else visible.delete(entry.target)
     }
-    chat.hidden = visible.size > 0
+    updateChat()
   })
   document.querySelectorAll('#audit, .closing, #contact, .seo .numbers, .seo .speed-case').forEach(element => observer.observe(element))
-  const comparison = document.querySelector('#compare table')
-  if (comparison) {
+  const wideContent = document.querySelectorAll('#compare table, #work .gallery')
+  if (wideContent.length) {
     const compact = matchMedia('(max-width: 900px)')
-    function watchComparison() {
-      if (compact.matches) observer.observe(comparison)
-      else {
-        observer.unobserve(comparison)
-        visible.delete(comparison)
-        chat.hidden = visible.size > 0
+    function watchWideContent() {
+      for (const element of wideContent) {
+        if (compact.matches) observer.observe(element)
+        else {
+          observer.unobserve(element)
+          visible.delete(element)
+        }
       }
+      updateChat()
     }
-    watchComparison()
-    compact.addEventListener('change', watchComparison)
+    watchWideContent()
+    compact.addEventListener('change', watchWideContent)
   }
 }
 // Keep the last campaign result readable while it scrolls past the chat button.
@@ -124,4 +131,60 @@ if (auditRequest?.elements.goal) {
   focusBoxes.forEach(box => box.addEventListener('change', showSelection))
   window.addEventListener('pageshow', showSelection)
   showSelection()
+}
+
+// Both homepages use the report IDs as shareable links. Keep the controls
+// visible when the browser would otherwise jump straight to the panel.
+const reports = document.querySelector('#work')
+if (reports) {
+  const filters = [...reports.querySelectorAll('.filters button[aria-controls]')]
+  const panels = new Map(filters.map(button => [button.getAttribute('aria-controls'), button]))
+  const language = document.querySelector('header .language')
+  const originalLanguageLink = language.getAttribute('href')
+
+  function renderReportPanel(id) {
+    for (const [key, button] of panels) {
+      button.setAttribute('aria-pressed', key === id)
+      document.getElementById(key).hidden = key !== id
+    }
+    reports.querySelector(':scope > small').hidden = ['sheet-seo', 'website-optimization'].includes(id)
+    language.href = language.pathname + '#' + id
+  }
+
+  function selectReport(id) {
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id)
+    renderReportPanel(id)
+  }
+
+  function readReportLink() {
+    const id = location.hash.slice(1)
+    if (panels.has(id)) {
+      renderReportPanel(id)
+      reports.scrollIntoView({behavior:'instant'})
+    } else {
+      if (!id || id === 'work') renderReportPanel('sheet-meta')
+      language.setAttribute('href', originalLanguageLink)
+    }
+  }
+
+  for (const [id, button] of panels) {
+    button.addEventListener('click', () => selectReport(id))
+  }
+  document.querySelectorAll('.proof a[data-report]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      const id = link.hash.slice(1)
+      if (!panels.has(id)) return
+      event.preventDefault()
+      selectReport(id)
+      track('results_tab', id)
+      panels.get(id).focus({preventScroll:true})
+      reports.scrollIntoView()
+    })
+  })
+  window.addEventListener('hashchange', readReportLink)
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted && panels.has(location.hash.slice(1))) requestAnimationFrame(readReportLink)
+  })
+  readReportLink()
 }
