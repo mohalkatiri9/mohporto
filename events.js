@@ -93,6 +93,25 @@ if (siteMenu) {
   })
 }
 
+// Native disclosure keeps every service link available without JavaScript.
+const servicesMenu = document.querySelector('header .services-menu')
+if (servicesMenu) {
+  function closeServicesMenu(event) {
+    if (!servicesMenu.contains(event.target) || event.target.closest('a')) servicesMenu.open = false
+  }
+  document.addEventListener('click', closeServicesMenu)
+  document.addEventListener('focusin', event => {
+    if (!servicesMenu.contains(event.target)) servicesMenu.open = false
+  })
+  servicesMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && servicesMenu.open) {
+      servicesMenu.open = false
+      servicesMenu.querySelector('summary').focus()
+    }
+  })
+  matchMedia('(max-width: 980px)').addEventListener('change', () => { servicesMenu.open = false })
+}
+
 // Carry service intent into the editable form, never personal data into the URL.
 if (auditRequest?.elements.goal) {
   const fields = auditRequest.elements
