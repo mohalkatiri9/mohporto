@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 308" fill="none" stroke="#073783" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<style>
+  @media (prefers-color-scheme:dark) {
+    #sky stop:first-child { stop-color:#11161e }
+    #sky stop:last-child { stop-color:#335887 }
+  }
+</style>
 <defs>
 <linearGradient id="sky" x2="0" y2="1">
 <stop stop-color="#fafaf7"/>

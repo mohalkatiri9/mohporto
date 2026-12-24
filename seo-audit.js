@@ -28,6 +28,7 @@
     <label hidden>${text('Email Anda', 'Your email')} *<input name="email" type="email" autocomplete="email" maxlength="180" disabled placeholder="${text('nama@contoh.com', 'you@example.com')}"></label>
     <small>${text('Periksa draf di aplikasi pilihan Anda, lalu tekan Kirim. Jangan sertakan kata sandi atau data pelanggan.', 'Review the draft in your app before sending. Leave out passwords and customer details.')} <a href="${text('/id/privasi/', '/privacy')}" target="_blank" rel="noopener noreferrer" aria-label="${text('Privasi (tab baru)', 'Privacy (new tab)')}">${text('Privasi', 'Privacy')}</a></small>
     <div class="send"><button type="submit"></button></div>
+    <span id="draft-ready" role="status" aria-atomic="true"></span>
     <div id="draft" hidden>
       <label>${text('Pesan Anda', 'Your message')}<textarea readonly rows="6"></textarea></label>
       <button type="button">${text('Salin pesan', 'Copy message')}</button>
@@ -36,6 +37,7 @@
     </div>`
 
   const {area, website, email, via} = form.elements
+  const ready = form.querySelector('#draft-ready')
   const draft = form.querySelector('#draft')
   const message = draft.querySelector('textarea')
   const feedback = draft.querySelector('[role=status]')
@@ -54,7 +56,7 @@
   form.addEventListener('input', () => {
     website.setCustomValidity('')
     draft.hidden = true
-    message.value = feedback.textContent = ''
+    message.value = feedback.textContent = ready.textContent = ''
     syncChannel()
   })
 
@@ -86,6 +88,9 @@
     lines.push(text('Halaman asal: ', 'Source page: ') + source)
     message.value = lines.join('\n')
     draft.hidden = false
+    feedback.textContent = ''
+    ready.textContent = text('Draf siap. Periksa dan kirim di aplikasi pilihan Anda, atau salin pesan di bawah.',
+      'Draft ready. Review and send it in your app, or copy the message below.')
     draft.scrollIntoView({block:'nearest'})
     const body = encodeURIComponent(message.value)
     // Opening a draft is not a confirmed lead. Never send form data to GTM.

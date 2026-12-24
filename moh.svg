@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 56" fill="#1c2024">
   <title>Moh</title>
+  <style>
+    @media (prefers-color-scheme:dark) {
+      svg { fill:#f4f6fa }
+      g[fill] { fill:#94bdff }
+    }
+  </style>
   <g transform="rotate(-10 44 27)">
     <path d="M5 33V7h8.3L19 22.8 24.7 7H33v26h-6V16.8L21.1 33h-4.2L11 16.8V33Z"/>
     <path fill-rule="evenodd" d="M45.7 12.7a10.4 10.4 0 1 0 0 20.8 10.4 10.4 0 1 0 0-20.8Zm0 5.1a4.45 5.3 0 1 0 0 10.6 4.45 5.3 0 1 0 0-10.6Z"/>

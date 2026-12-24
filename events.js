@@ -49,14 +49,17 @@ if (chat && 'IntersectionObserver' in window) {
     compact.addEventListener('change', watchWideContent)
   }
 }
-// Keep the last campaign result readable while it scrolls past the chat button.
+// On narrow screens keep the shortcut beside the hero image, clear of the
+// copy and the results. The contact section has its own WhatsApp link.
 const resultsStrip = document.querySelector('.proof')
 if (chat && resultsStrip) {
   function positionChat() {
     const bounds = resultsStrip.getBoundingClientRect()
     const gap = innerHeight - bounds.top
-    const overlaps = innerWidth <= 760 && gap > 0 && bounds.bottom > innerHeight - 60
-    chat.style.bottom = overlaps ? (gap + 10) + 'px' : ''
+    const compact = innerWidth <= 980
+    const outside = bounds.top < 70 || (innerHeight < 500 && gap < 0)
+    chat.classList.toggle('outside-hero', compact && outside)
+    chat.style.bottom = compact && gap > 0 ? (gap + 10) + 'px' : ''
   }
   window.addEventListener('scroll', positionChat, {passive: true})
   window.addEventListener('resize', positionChat)

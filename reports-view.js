@@ -18,7 +18,7 @@
       <button type="button" data-fit>${localized('Lihat utuh', 'Fit image')}</button>
       <button type="button" data-in aria-label="${localized('Perbesar', 'Zoom in')}">+</button>
     </div>
-    <p id="pan-hint"></p>
+    <p id="pan-hint" role="status"></p>
     <a target="_blank" rel="noopener">${localized('Buka gambar asli di tab baru', 'Open original image in new tab')}</a>`
 
   const view = dialog.querySelector('.report-window')

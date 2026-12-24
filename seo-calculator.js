@@ -11,9 +11,11 @@
     fields[3].max = Number.isInteger(totalB) && totalB > 0 ? totalB : 999999999
     for (const field of fields) {
       field.setAttribute('aria-invalid', String(!field.validity.valid))
+      field.removeAttribute('aria-describedby')
     }
     const error = fields.find(input => !input.validity.valid)
     if (error) {
+      error.setAttribute('aria-describedby', result.id)
       const period = error.closest('fieldset').querySelector('legend').textContent
       let reason = 'Isi semua kolom dengan bilangan bulat tanpa pemisah ribuan.'
       if (error.validity.rangeUnderflow) {
