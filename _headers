@@ -22,6 +22,10 @@
   Cache-Control: public, max-age=86400
 /avatar-1254.avif
   Cache-Control: public, max-age=86400
+/avatar-240.avif
+  Cache-Control: public, max-age=86400
+/avatar-320.avif
+  Cache-Control: public, max-age=86400
 /avatar-400.avif
   Cache-Control: public, max-age=86400
 /avatar-540.avif

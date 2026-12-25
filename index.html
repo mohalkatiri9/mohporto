@@ -199,7 +199,12 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 <a class="cta" href="#audit">Get my free audit ↓</a> <a class="more" href="#work">Explore results</a>
 
 </article>
-<img width="1254" height="1254" fetchpriority="high" src="avatar-640.avif" srcset="avatar-400.avif 400w, avatar-540.avif 540w, avatar-640.avif 640w, avatar-900.avif 900w, avatar-1254.avif 1254w" sizes="(max-width:760px) 74vw, (orientation:portrait) 52vw, 38vw" alt="Illustrated portrait of Mohammad Alkatiri">
+<!-- Estimate the contained square after the copy and results. Use vh here so the preload scanner picks the same file. -->
+<img width="1254" height="1254" fetchpriority="high" src="avatar-640.avif" srcset="avatar-240.avif 240w, avatar-320.avif 320w, avatar-400.avif 400w, avatar-540.avif 540w, avatar-640.avif 640w, avatar-900.avif 900w, avatar-1254.avif 1254w" sizes="(max-width:599px) and (max-height:750px) clamp(105px, 100vh - 480px, 74vw),
+       (max-width:599px) clamp(130px, 90vh - 40vw - 355px, 74vw),
+       (max-width:1100px) and (orientation:portrait) 52vw,
+       (max-width:760px) or ((max-width:980px) and (max-height:500px)) min(29vw, 54vh),
+       min(38vw, 64vh), 38vw" alt="Illustrated portrait of Mohammad Alkatiri">
 </div>
 <section class="proof" aria-label="Selected results">
 <a href="#sheet-meta" data-report="0"><span class="result-label">Meta Ads<svg class="result-arrow" aria-hidden="true" width="14" height="14"><use href="#report-arrow"/></svg></span><b>9.14×</b><span class="exact">Return on ad spend</span><span class="compact">ROAS</span></a>
@@ -381,7 +386,7 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 <div class="gallery">
 <button type="button" class="shot">
 <span class="row">Organic search performance<span>Enlarge +</span></span>
-<img width="780" height="240" loading="lazy" decoding="async" src="reports/seo-search-console.jpg" alt="Google Search Console shows rising clicks and impressions in early 2023.">
+<img width="780" height="240" loading="lazy" decoding="async" src="reports/seo-search-console.jpg" srcset="/reports/responsive/seo-search-console-780.webp 1x" alt="Google Search Console shows rising clicks and impressions in early 2023.">
 </button>
 </div>
 <a class="caseLink" href="/id/studi-kasus-seo/" hreflang="id">Read the SEO case study in Indonesian →</a><br>
