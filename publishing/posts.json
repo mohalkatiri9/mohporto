@@ -1,0 +1,143 @@
+[
+  {
+    "date": "2026-12-26",
+    "slug": "seo-produk-stok-habis",
+    "title": "Produk habis, perlu hapus halamannya dari Google?",
+    "desc": "Bedakan barang yang akan masuk lagi, produk yang punya pengganti, dan produk yang benar-benar berhenti dijual.",
+    "group": "toko-online",
+    "related": "produk-tidak-muncul-di-google",
+    "label": "Cek produk yang tidak muncul di Google",
+    "city": "",
+    "lines": [
+      "Bayangkan pembeli membuka hasil Google untuk sepatu ukuran 40. Ukuran itu habis, tetapi ukuran lain tersedia. Menghapus halaman sepatu akan menutup jalan bagi pembeli yang mencari ukuran 39 atau 41.",
+      "## Apa yang sebaiknya dilihat pembeli?",
+      "Untuk stok sementara, pertahankan halaman. Tandai ukuran yang kosong, nonaktifkan pembelian varian tersebut, lalu tawarkan pemberitahuan saat tersedia. Cantumkan tanggal kedatangan hanya kalau pemasok sudah memastikannya.",
+      "Coba buka halaman dari ponsel tanpa masuk sebagai admin. Periksa apakah ukuran yang dipilih, informasi stok, dan tombol beli menunjukkan keadaan yang sama. Jika toko memakai data terstruktur produk, cocokkan juga ketersediaan tiap varian.",
+      "## Bagaimana kalau produknya sudah pensiun?",
+      "Untuk model lama yang masih dicari karena petunjuk penggunaan atau suku cadang, pertahankan informasi itu dan beri tautan ke model terbaru. Jelaskan apa yang berubah, terutama ukuran dan kompatibilitas.",
+      "Gunakan pengalihan permanen jika ada pengganti yang benar-benar setara dan halaman lama tak diperlukan lagi. Jika tak ada pengganti atau informasi berguna, halaman bisa mengembalikan status 404 atau 410. Hapus URL tersebut dari sitemap dan tautan katalog."
+    ],
+    "cover": "Stok habis"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "seo-jasa-b2b",
+    "title": "SEO B2B untuk jasa yang harganya perlu penawaran",
+    "desc": "Bantu calon klien meminta penawaran lengkap meski harga akhir bergantung pada spesifikasi proyek.",
+    "group": "bisnis-lokal",
+    "related": "cara-riset-keyword-lokal",
+    "label": "Riset kata kunci dari percakapan pelanggan",
+    "city": "jakarta",
+    "lines": [
+      "Pembeli yang mencari “cetak katalog 500 eksemplar Jakarta” mungkin sedang mengumpulkan tiga penawaran untuk atasannya. Apa yang bisa ia bawa ke rapat setelah membaca halaman Anda?",
+      "## Tunjukkan apa yang memengaruhi harga",
+      "Untuk percetakan, jelaskan pilihan ukuran, jenis kertas, jumlah halaman, dan penjilidan. Bedakan waktu menunggu persetujuan contoh cetak dari waktu produksi. Pembeli luar kota juga perlu tahu apakah pengiriman masuk dalam penawaran.",
+      "Letakkan contoh permintaan di dekat tombol kontak. Misalnya, “Saya perlu 500 katalog A5, 24 halaman, jilid kawat, dikirim ke Bandung sebelum tanggal 20. File sudah siap cetak. Apakah bisa?” Pembeli bisa menyalin dan mengganti detailnya.",
+      "## Apakah pertanyaan yang masuk makin jelas?",
+      "Sepakati dengan tim penjualan informasi minimum untuk menghitung harga. Tandai tiap pesan yang memenuhi syarat sejak kontak pertama, lalu catat apakah penawaran dikirim dan diterima.",
+      "Misalnya, semula 4 dari 12 pesan bisa langsung dihitung. Setelah halaman diperjelas, 7 dari 10 pesan sudah lengkap. Meski jumlah pesan turun, tim punya lebih banyak permintaan yang siap diproses. Cek pesanan akhirnya setelah siklus penjualan selesai."
+    ],
+    "cover": "SEO B2B"
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "ulasan-google-maps",
+    "title": "Cara meminta ulasan Google Maps setelah servis",
+    "desc": "Siapkan pesan WhatsApp yang wajar dan tanggapi keluhan tanpa membuka data pelanggan.",
+    "group": "bisnis-lokal",
+    "related": "area-layanan-google-maps",
+    "label": "Atur area layanan di Google Maps",
+    "city": "bogor",
+    "lines": [
+      "Setelah teknisi menyelesaikan servis, pelanggan biasanya menerima nota dan petunjuk perawatan. Ini juga waktu yang masuk akal untuk menawarkan tautan ulasan, selama pelanggan bebas memilih apakah ingin mengisinya.",
+      "## Apa yang bisa dikirim lewat WhatsApp?",
+      "Buka Profil Bisnis Google milik usaha Anda, cari opsi untuk meminta ulasan, lalu salin tautannya. Untuk usaha dengan beberapa cabang, uji dulu apakah tautan membuka cabang yang melayani pelanggan.",
+      "“Terima kasih sudah memakai layanan kami hari ini. Kalau berkenan, boleh ceritakan pengalaman servis tadi di tautan ini? Masukan Anda membantu kami memperbaiki layanan.” Tambahkan tautan ulasan di akhir pesan.",
+      "Tawarkan kesempatan yang sama kepada semua pelanggan yang benar-benar menggunakan jasa Anda. Hindari hadiah, permintaan bintang lima, atau menyaring pelanggan berdasarkan kepuasan sebelum membagikan tautan.",
+      "## Bagaimana kalau ada keluhan?",
+      "Jika pelanggan di Bogor mengeluhkan keterlambatan, akui masalahnya dan tawarkan pengecekan lewat jalur pribadi. Jangan menuliskan alamat rumah, nomor telepon, atau nomor pesanan di balasan publik.",
+      "Setiap akhir bulan, kelompokkan komentar berdasarkan tema. Kalau keterlambatan sering muncul, coba beri rentang kedatangan dan kabar saat teknisi berangkat. Periksa apakah keluhan yang sama masih berulang."
+    ],
+    "cover": "Ulasan Google"
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "seo-filter-produk",
+    "title": "Filter produk mana yang perlu muncul di Google?",
+    "desc": "Pilih filter yang layak menjadi halaman kategori dan hindari banyak URL dengan daftar barang yang sama.",
+    "group": "toko-online",
+    "related": "optimasi-halaman-kategori",
+    "label": "Rapikan halaman kategori produk",
+    "city": "",
+    "lines": [
+      "Satu toko bisa punya filter warna, bahan, ukuran, dan urutan harga. Pembeli memerlukan semuanya saat memilih barang. Untuk pencarian Google, nilai setiap kombinasi dari kebutuhan pembelinya.",
+      "## Apakah hasilnya cukup berbeda?",
+      "Bandingkan “sepatu lari wanita” dengan “sepatu lari wanita urut termurah”. Pilihan kedua hanya mengubah urutan. Biasanya cukup gunakan satu halaman kategori utama dan biarkan pembeli mengurutkan sendiri.",
+      "Sekarang bandingkan dengan “sepatu lari wanita untuk jalan berbatu”. Jika toko punya pilihan sepatu trail yang stabil dan pembeli kerap menanyakan daya cengkeram, halaman khusus bisa membantu. Tampilkan pilihan yang relevan beserta panduan singkat tentang sol.",
+      "## Cara menguji satu kategori",
+      "Ambil satu kelompok pencarian di Search Console. Lihat URL yang mendapat tayangan, lalu buka dua URL teratas. Bila barang dan pertanyaan pembelinya sama, pilih satu alamat utama untuk ditautkan dari menu dan panduan.",
+      "Untuk halaman baru yang berbeda, pastikan tautannya bisa dibuka langsung dan tetap menampilkan pilihan yang benar setelah dimuat ulang. Pantau klik ke produk serta pesanan dari kategori itu. Hindari memblokir semua URL berparameter sebelum memeriksa fungsi masing-masing."
+    ],
+    "cover": "Filter produk"
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "jam-khusus-google-maps",
+    "title": "Cara mengatur jam libur di Google Maps",
+    "desc": "Atur waktu buka khusus untuk tanggal merah dan pastikan pelanggan tahu kapan pesanan bisa diambil.",
+    "group": "bisnis-lokal",
+    "related": "bisnis-tidak-muncul-di-google-maps",
+    "label": "Periksa tampilan bisnis di Maps",
+    "city": "bogor",
+    "lines": [
+      "Toko kue di Bogor biasanya buka sampai pukul 18.00. Pada 31 Desember, pengambilan pesanan berhenti pukul 14.00 dan toko tutup pukul 15.00. Pelanggan perlu tahu kedua jam itu sebelum berangkat.",
+      "## Di mana mengubah jam buka?",
+      "Masuk dengan akun pengelola lalu buka Profil Bisnis di Google. Pilih Edit profil, cari bagian jam buka dan pilih jam khusus. Nama menu bisa sedikit berbeda menurut perangkat. Pilih tanggal yang berubah, masukkan jam buka dan tutup, lalu simpan.",
+      "Dalam contoh tadi, gunakan pukul 15.00 sebagai jam tutup toko. Tulis batas pengambilan pukul 14.00 di halaman pemesanan dan pesan konfirmasi. Jika toko tutup penuh pada 1 Januari, tandai tanggal itu sebagai tutup di jam khusus.",
+      "## Apa yang perlu dicek sebelum libur?",
+      "Buka profil sebagai pelanggan setelah perubahan ditayangkan. Periksa tanggal, cabang, dan jam yang tampil. Cocokkan dengan pilihan jadwal di website. Coba buat pesanan sampai tahap memilih waktu tanpa menyelesaikan pembayaran.",
+      "Kalau toko punya dua cabang dengan jadwal berbeda, sebutkan nama cabang di setiap konfirmasi. Setelah libur, cek kembali jam reguler dan hapus pengumuman lama agar pelanggan tidak mengira jadwal khusus masih berlaku."
+    ],
+    "cover": "Jam libur"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "seo-halaman-promo",
+    "title": "Setelah promo berakhir, halaman diskon diapakan?",
+    "desc": "Tentukan kapan memakai ulang halaman promo, mempertahankan arsip, atau mengarahkan pembeli ke halaman lain.",
+    "group": "toko-online",
+    "related": "trafik-organik-turun",
+    "label": "Periksa penyebab trafik turun",
+    "city": "",
+    "lines": [
+      "Sehari setelah promo akhir tahun selesai, tautan dari email lama masih bisa dibuka. Sebelum menghapus halaman, coba ikuti tautan itu. Apakah pembeli tahu bahwa diskon sudah berakhir sebelum ia masuk ke keranjang?",
+      "## Kalau promo akan diadakan lagi",
+      "Gunakan alamat yang bisa dipakai ulang, misalnya /promo-akhir-tahun/. Setelah periode selesai, ganti hitung mundur dengan keterangan tanggal berakhir. Perbarui judul, harga, dan informasi penawaran di data produk. Pastikan kode lama sudah tidak aktif.",
+      "Tawarkan jalan keluar yang relevan. Jika promonya khusus perlengkapan bayi, tautkan kategori perlengkapan bayi yang masih tersedia. Kalau jadwal berikutnya belum pasti, tawarkan pemberitahuan tanpa mencantumkan tanggal perkiraan.",
+      "## Kalau promo hanya sekali",
+      "Simpan syarat promo lama jika pembeli masih membutuhkannya untuk penukaran hadiah atau pengembalian barang. Beri label arsip yang jelas. Jika ada halaman pengganti dengan tujuan yang sama, pertimbangkan pengalihan permanen.",
+      "Sebelum membuka promo berikutnya, cek satu tautan dari email lama dan satu dari menu situs. Pastikan keduanya membawa pembeli ke informasi yang tepat. Pisahkan laporan pengunjung email dari pencarian organik agar lonjakan kiriman email tidak terbaca sebagai pertumbuhan SEO."
+    ],
+    "cover": "Halaman promo"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "brief-jasa-seo",
+    "title": "Cara membuat brief jasa SEO agar penawaran mudah dibandingkan",
+    "desc": "Gunakan contoh brief satu paragraf untuk menyepakati target, pembagian tugas, dan biaya tambahan.",
+    "group": "biaya-seo",
+    "related": "biaya-jasa-seo",
+    "label": "Pelajari komponen biaya SEO",
+    "city": "jakarta",
+    "lines": [
+      "Dua penawaran jasa SEO bisa sama-sama menyebut “optimasi sepuluh halaman”. Yang satu mencakup penulisan dan penerbitan, sementara yang lain hanya mengirim rekomendasi. Kirim brief yang sama ke setiap penyedia supaya perbedaannya terlihat sejak awal.",
+      "## Contoh brief yang bisa Anda sesuaikan",
+      "“Kami memasok kursi kantor dari Jakarta ke seluruh Indonesia. Prioritas kami permintaan penawaran untuk pembelian minimal 20 unit. Tim kami bisa menyediakan foto dan spesifikasi. Kami perlu bantuan memilih halaman, menulis isi, dan menerbitkannya. Mohon pisahkan biaya perubahan teknis yang perlu dikerjakan pengembang.”",
+      "Tambahkan tautan kategori utama dan satu contoh pertanyaan calon pembeli tanpa identitas pribadi. Jika ada data awal, sebutkan jumlah permintaan yang memenuhi syarat dalam satu bulan dan sumber angkanya.",
+      "## Pertanyaan sebelum menyetujui biaya",
+      "Minta penyedia menjelaskan pekerjaan bulan pertama untuk satu URL. Siapa yang menulis, siapa yang menyetujui, dan siapa yang memeriksa halaman setelah tayang? Tanyakan juga berapa kali revisi yang termasuk dan kapan ada biaya tambahan.",
+      "Bandingkan total biaya termasuk waktu tim internal. Bila satu penyedia hanya mengirim naskah, masukkan jam kerja staf untuk mengunggah dan memeriksa hasilnya. Sepakati cara melaporkan permintaan penawaran yang berlanjut menjadi pesanan."
+    ],
+    "cover": "Brief jasa SEO"
+  }
+]
