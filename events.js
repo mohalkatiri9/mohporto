@@ -30,6 +30,7 @@ function contactPosition(link) {
 document.addEventListener('click', event => {
   const link = event.target.closest('a,button')
   if (!link) return
+  if (link.dataset.guideService) track('guide_service_click', link.dataset.guideService, 'read_next')
   if (link.matches('a[href^="https://wa.me/"]')) {
     const position = contactPosition(link)
     track('whatsapp_click', position, position, 'whatsapp')
