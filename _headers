@@ -48,3 +48,7 @@
   Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
   Content-Disposition: attachment; filename="lembar-kerja-seo.xlsx"
   X-Robots-Tag: noindex
+/lembar-praktik-seo.xlsx
+  Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  Content-Disposition: attachment; filename="lembar-praktik-seo.xlsx"
+  X-Robots-Tag: noindex
