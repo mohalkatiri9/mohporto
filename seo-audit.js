@@ -1,6 +1,7 @@
 (() => {
   const form = document.querySelector('#audit-request')
   const source = document.querySelector('link[rel="canonical"]').href
+  const acceptsMaps = form.hasAttribute('data-accepts-maps')
   const city = form.dataset.city
   const service = form.dataset.service || 'SEO'
   const en = document.documentElement.lang === 'en'
@@ -16,7 +17,7 @@
   form.innerHTML = `
     <div class="fields">
       <label>${text('Nama Anda', 'Your name')} *<input name="contact" autocomplete="name" required maxlength="80" pattern=".*\\S.*" placeholder="${text('Nama Anda', 'Your name')}"></label>
-      <label>${text('Alamat situs', 'Website')} *<input name="website" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="240" placeholder="${text('tokoanda.com', 'yourstore.com')}"></label>
+      <label>${acceptsMaps ? 'Website atau tautan Google Maps' : text('Alamat situs', 'Website')} *<input name="website" autocomplete="url" inputmode="url" autocapitalize="none" spellcheck="false" required maxlength="${acceptsMaps ? 2048 : 240}" placeholder="${acceptsMaps ? 'usaha.id atau maps.app.goo.gl/…' : text('tokoanda.com', 'yourstore.com')}"></label>
       <label>${text('Target pasar <span>(opsional)</span>', 'Target market <span>(optional)</span>')}<input name="area" maxlength="80" placeholder="${text('Misalnya, Jawa atau seluruh Indonesia', 'For example, Australia')}"></label>
     </div>
     <label>${text('Apa yang ingin Anda perbaiki? <span>(opsional)</span>', 'What would you like to improve? <span>(optional)</span>')}<textarea name="issue" rows="2" maxlength="400" placeholder="${issueExample}"></textarea></label>
@@ -71,7 +72,7 @@
       if (!/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(site.hostname) ||
           site.username || site.password || /\s/.test(raw)) throw new Error()
     } catch {
-      website.setCustomValidity(text('Cek lagi alamat situs Anda. Contoh yang benar adalah tokoanda.com.', 'Check your website address. For example, yourstore.com.'))
+      website.setCustomValidity(acceptsMaps ? 'Cek kembali alamat website atau tautan Google Maps Anda.' : text('Cek lagi alamat situs Anda. Contoh yang benar adalah tokoanda.com.', 'Check your website address. For example, yourstore.com.'))
       website.reportValidity()
       return
     }
@@ -80,7 +81,7 @@
     const lines = [
       text('Halo Mohammad, saya ', 'Hi Mohammad, I’m ') + data.get('contact').trim() +
         text('. Saya mau minta audit gratis untuk ', '. I’d like a free audit for ') + service + '.',
-      text('Situs: ', 'Website: ') + site.href
+      (acceptsMaps ? 'Website atau Google Maps: ' : text('Situs: ', 'Website: ')) + site.href
     ]
     if (city) lines.push('Fokus audit: SEO ' + city)
     for (const [field, label] of [['area',text('Target pasar', 'Market')], ['issue',text('Kendala', 'Issue')], ['email','Email']]) {
