@@ -93,7 +93,7 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
       "dateModified": "2026-12-26",
       "@id": "https://mohalkatiri.my.id/id/studi-kasus-google-ads/#article",
       "url": "https://mohalkatiri.my.id/id/studi-kasus-google-ads/",
-      "headline": "Klik naik, ROAS turun",
+      "headline": "Google Ads: klik naik, ROAS turun",
       "description": "Klik Google Ads naik, tapi ROAS turun dari 28,39× ke 15,50×. Apa yang perlu dicek sebelum menambah anggaran?",
       "inLanguage": "id",
       "image": "https://mohalkatiri.my.id/reports/google-oct.webp",
@@ -108,6 +108,19 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
       },
       "mainEntityOfPage": {
         "@id": "https://mohalkatiri.my.id/id/studi-kasus-google-ads/#webpage"
+      },
+      "citation": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-oct.webp"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-nov.webp"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://mohalkatiri.my.id/google-results#dataset"
       }
     },
     {
@@ -133,6 +146,39 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
           "item": "https://mohalkatiri.my.id/id/studi-kasus-google-ads/"
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mohalkatiri.my.id/google-results#dataset",
+      "url": "https://mohalkatiri.my.id/google-results#ctr",
+      "name": "Google Ads, Oktober–November 2026",
+      "description": "Dua laporan Google Ads selama 32 dan 30 hari. Keduanya mencakup 1 November. Klik dan tayangan dibulatkan, CTR merupakan perkiraan, dan mata uang tidak tercantum.",
+      "creator": {
+        "@id": "https://mohalkatiri.my.id/#person"
+      },
+      "temporalCoverage": "2026-10-01/2026-11-30",
+      "variableMeasured": [
+        "clicks_approx",
+        "impressions_approx",
+        "ctr_pct_approx",
+        "actual_roas_pct",
+        "conversion_value_display"
+      ],
+      "isBasedOn": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-oct.webp"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-nov.webp"
+        }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://mohalkatiri.my.id/google-ads-2026.csv"
+      }
     }
   ]
 }

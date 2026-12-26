@@ -2,6 +2,7 @@
   {
     "date": "2026-12-26",
     "slug": "seo-produk-stok-habis",
+    "topic": "SEO produk yang stoknya habis",
     "title": "Produk habis, perlu hapus halamannya dari Google?",
     "desc": "Bedakan barang yang akan masuk lagi, produk yang punya pengganti, dan produk yang benar-benar berhenti dijual.",
     "group": "toko-online",
@@ -22,6 +23,7 @@
   {
     "date": "2026-12-27",
     "slug": "seo-jasa-b2b",
+    "topic": "SEO jasa B2B",
     "title": "SEO B2B untuk jasa yang harganya perlu penawaran",
     "desc": "Bantu calon klien meminta penawaran lengkap meski harga akhir bergantung pada spesifikasi proyek.",
     "group": "bisnis-lokal",
@@ -42,6 +44,7 @@
   {
     "date": "2026-12-28",
     "slug": "ulasan-google-maps",
+    "topic": "Ulasan Google Maps",
     "title": "Cara meminta ulasan Google Maps setelah servis",
     "desc": "Siapkan pesan WhatsApp yang wajar dan tanggapi keluhan tanpa membuka data pelanggan.",
     "group": "bisnis-lokal",
@@ -63,6 +66,7 @@
   {
     "date": "2026-12-29",
     "slug": "seo-filter-produk",
+    "topic": "SEO halaman filter produk",
     "title": "Filter produk mana yang perlu muncul di Google?",
     "desc": "Pilih filter yang layak menjadi halaman kategori dan hindari banyak URL dengan daftar barang yang sama.",
     "group": "toko-online",
@@ -83,6 +87,7 @@
   {
     "date": "2026-12-30",
     "slug": "jam-khusus-google-maps",
+    "topic": "Jam khusus di Google Maps",
     "title": "Cara mengatur jam libur di Google Maps",
     "desc": "Atur waktu buka khusus untuk tanggal merah dan pastikan pelanggan tahu kapan pesanan bisa diambil.",
     "group": "bisnis-lokal",
@@ -103,6 +108,7 @@
   {
     "date": "2026-12-31",
     "slug": "seo-halaman-promo",
+    "topic": "SEO halaman promo",
     "title": "Setelah promo berakhir, halaman diskon diapakan?",
     "desc": "Tentukan kapan memakai ulang halaman promo, mempertahankan arsip, atau mengarahkan pembeli ke halaman lain.",
     "group": "toko-online",
@@ -123,6 +129,7 @@
   {
     "date": "2027-01-01",
     "slug": "brief-jasa-seo",
+    "topic": "Brief jasa SEO",
     "title": "Cara membuat brief jasa SEO agar penawaran mudah dibandingkan",
     "desc": "Gunakan contoh brief satu paragraf untuk menyepakati target, pembagian tugas, dan biaya tambahan.",
     "group": "biaya-seo",

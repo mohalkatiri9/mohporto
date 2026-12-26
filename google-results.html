@@ -108,6 +108,19 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
       },
       "mainEntityOfPage": {
         "@id": "https://mohalkatiri.my.id/google-results#webpage"
+      },
+      "citation": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-oct.webp"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-nov.webp"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://mohalkatiri.my.id/google-results#dataset"
       }
     },
     {
@@ -133,6 +146,39 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
           "item": "https://mohalkatiri.my.id/google-results"
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mohalkatiri.my.id/google-results#dataset",
+      "url": "https://mohalkatiri.my.id/google-results#ctr",
+      "name": "Google Ads, October–November 2026",
+      "description": "Two Google Ads reports covering 32 and 30 days. Both include November 1. Clicks and impressions are rounded, CTR is estimated and the currency is unspecified.",
+      "creator": {
+        "@id": "https://mohalkatiri.my.id/#person"
+      },
+      "temporalCoverage": "2026-10-01/2026-11-30",
+      "variableMeasured": [
+        "clicks_approx",
+        "impressions_approx",
+        "ctr_pct_approx",
+        "actual_roas_pct",
+        "conversion_value_display"
+      ],
+      "isBasedOn": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-oct.webp"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://mohalkatiri.my.id/reports/google-nov.webp"
+        }
+      ],
+      "distribution": {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://mohalkatiri.my.id/google-ads-2026.csv"
+      }
     }
   ]
 }

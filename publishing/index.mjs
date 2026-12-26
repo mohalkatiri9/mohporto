@@ -25,7 +25,15 @@ function article(html,p) {
     .replace(/(wa\.me\/62881080120622\?text=)[^"]+/g,(_,prefix)=>prefix+encodeURIComponent('Halo Mohammad, saya ingin meminta audit SEO setelah membaca panduan ini. '+origin+path(p)))
     .replace('Pelanggan sering batal setelah tahu biaya perjalanan.', 'Ceritakan kendala yang Anda temui.')
   if (!maps(p)) html=html.replace(' data-accepts-maps','').replace('Kirim tautan Google Maps atau website Anda. Satu tautan saja cukup.', 'Kirim tautan website dan ceritakan apa yang ingin Anda perbaiki.')
-  return html
+  // Scheduled articles must not inherit sources or topics from the template.
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)<\/script>/,(_,start,json)=>{
+    const data = JSON.parse(json)
+    const post = data['@graph'].find(node=>node['@type']==='Article')
+    post.about = {'@type':'Thing',name:p.topic}
+    delete post.citation
+    delete post.mentions
+    return start+JSON.stringify(data).replaceAll('<','\\u003c')+'</script>'
+  })
 }
 
 function directory(html,live) {
