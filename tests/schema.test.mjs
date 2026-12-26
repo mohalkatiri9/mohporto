@@ -70,3 +70,51 @@ test('Local SEO sitemap and monthly starting prices match the landing pages',asy
     assert.ok(html.split('</head>')[1].replace(/<[^>]+>/g,'').includes(price.acceptedAnswer.text))
   }
 })
+
+test('SEO catalog matches the visible comparison and city pricing',async ()=>{
+  const html = await page(origin+'/id/jasa-seo/')
+  const graph = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const catalog = graph.find(n=>n['@type']==='Service').hasOfferCatalog
+  assert.equal(catalog['@type'],'OfferCatalog')
+  const [audit,consult,monthly] = catalog.itemListElement
+  for (const offer of catalog.itemListElement) {
+    assert.equal(offer['@type'],'Offer')
+    assert.ok(html.includes('id="'+new URL(offer.url).hash.slice(1)+'"'))
+    assert.equal(offer.itemOffered.provider['@id'],origin+'/#person')
+  }
+  assert.equal(audit.price,0)
+  assert.equal(audit.priceCurrency,'IDR')
+  assert.equal(consult.price,undefined)
+  assert.equal(consult.priceSpecification,undefined)
+  assert.equal(monthly.priceSpecification.minPrice,5000000)
+  assert.equal(monthly.priceSpecification.unitCode,'MON')
+  assert.equal(monthly.priceSpecification.priceCurrency,'IDR')
+  const body = html.split('</head>')[1]
+  assert.match(body,/Mulai Rp5 juta per bulan/)
+  const price = graph.find(n=>n['@type']==='FAQPage').mainEntity.find(q=>q.name==='Berapa biaya jasa SEO?')
+  assert.ok(body.replace(/<[^>]+>/g,'').includes(price.acceptedAnswer.text))
+})
+
+test('The case study keeps a dated baseline and links to the revised guide',async ()=>{
+  const html = await page(origin+'/id/studi-kasus-seo/')
+  const graph = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const data = graph.find(n=>n['@type']==='Article').hasPart
+  const path = new URL(data.distribution.contentUrl).pathname
+  assert.ok(html.includes('href="'+path+'" download'))
+  const [header,...rows] = read(path.slice(1)).trim().split('\n')
+  assert.equal(rows.length,44)
+  assert.equal(new Set(rows.map(row=>row.split(',')[1])).size,44)
+  assert.deepEqual(header.split(',').slice(2),data.variableMeasured)
+  for (const row of rows) {
+    const [date,url,status,canonical] = row.split(',')
+    assert.equal(date,data.temporalCoverage)
+    assert.ok(url.startsWith(origin+'/'))
+    assert.equal(status,'200')
+    assert.equal(canonical,'1')
+  }
+  const stock = '/id/insights/seo-produk-stok-habis/'
+  assert.ok(rows.some(row=>row.endsWith(','+origin+stock+',200,1,1')))
+  const guide = await page(origin+'/id/insights/seo-ecommerce/')
+  assert.ok(guide.includes('id="stok-kosong"') && guide.includes('href="'+stock+'"'))
+  assert.ok((await page(origin+stock)).includes('<h1>Produk habis'))
+})
