@@ -1,8 +1,15 @@
-// Send event names and labels to GTM. Keep contact details and form values out of these events.
+// GTM initializes the Google tag. Queue one command per action, without a second config or page view.
+function sendAnalyticsEvent() {
+  window.dataLayer.push(arguments)
+}
+
+// Only send labels from the page, never contact links or draft fields.
 function track(event, label, position = null, method = null) {
   window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({
-    event, label,
+  sendAnalyticsEvent('event', event, {
+    send_to: 'G-WX4Z2JRS4P',
+    page_location: location.origin + location.pathname,
+    label,
     page_language: document.documentElement.lang,
     page_path: location.pathname,
     // Reset both fields so GTM won't attach the previous click to a later event.
@@ -30,7 +37,11 @@ function contactPosition(link) {
 document.addEventListener('click', event => {
   const link = event.target.closest('a,button')
   if (!link) return
-  if (link.dataset.guideService) track('guide_service_click', link.dataset.guideService, 'read_next')
+  // Derive a fixed label for both scheduled and older guides without reading link text.
+  if (link.matches('.read-next a') && link.origin === location.origin) {
+    const service = link.pathname.match(/^\/id\/jasa-seo\/(?:(jakarta|bogor)\/)?$/)
+    if (service) track('guide_service_click', 'seo_' + (service[1] || 'utama'), 'read_next')
+  }
   if (link.matches('a[href^="https://wa.me/"]')) {
     const position = contactPosition(link)
     track('whatsapp_click', position, position, 'whatsapp')

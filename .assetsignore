@@ -13,3 +13,5 @@ reports/google-*.png
 reports/meta-*.png
 
 publishing/
+
+tests/
