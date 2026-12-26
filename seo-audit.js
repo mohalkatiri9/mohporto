@@ -27,7 +27,7 @@
       <label><input name="via" type="radio" value="email"> Email</label>
     </fieldset>
     <label hidden>${text('Email Anda', 'Your email')} *<input name="email" type="email" autocomplete="email" maxlength="180" disabled placeholder="${text('nama@contoh.com', 'you@example.com')}"></label>
-    <small>${text('Periksa draf di aplikasi pilihan Anda, lalu tekan Kirim. Jangan sertakan kata sandi atau data pelanggan.', 'Review the draft in your app before sending. Leave out passwords and customer details.')} <a href="${text('/id/privasi/', '/privacy')}" target="_blank" rel="noopener noreferrer" aria-label="${text('Privasi (tab baru)', 'Privacy (new tab)')}">${text('Privasi', 'Privacy')}</a></small>
+    <small>${text('Periksa draf di aplikasi pilihan Anda, lalu tekan Kirim. Jangan sertakan kata sandi atau data pelanggan.', 'Review the draft in your app before sending. Leave out passwords and customer details.')} <a data-privacy target="_blank" rel="noopener noreferrer" aria-label="${text('Privasi (tab baru)', 'Privacy (new tab)')}">${text('Privasi', 'Privacy')}</a></small>
     <div class="send"><button type="submit"></button></div>
     <span id="draft-ready" role="status" aria-atomic="true"></span>
     <div id="draft" hidden>
@@ -36,6 +36,7 @@
       <span role="status"></span>
       <span>${text('Kalau aplikasinya tidak terbuka, salin pesan ini dan kirim ke', 'If your app does not open, copy this message and email it to')} <a href="mailto:${recipient}">${recipient}</a>.</span>
     </div>`
+  form.querySelector('[data-privacy]').href = text('/id/privasi/', '/privacy')
 
   const {area, website, email, via} = form.elements
   const ready = form.querySelector('#draft-ready')
