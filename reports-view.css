@@ -37,3 +37,11 @@ html:has(.report-view[open]){overflow:hidden}
  .report-view p{display:none}
  .report-tools{justify-content:flex-start}
 }
+
+.detail #ctr{scroll-margin-top:6rem}
+.detail .case-data{border-collapse:collapse;width:100%;max-width:60ch;font-variant-numeric:tabular-nums;font-size:clamp(14px,2vw,18px)}
+.case-data caption{text-align:left;padding-bottom:.8em;font-weight:650}
+.case-data :is(th,td){text-align:right;border-bottom:1px solid var(--line);padding:.75em .35em}
+.case-data th:first-child{text-align:left;padding-left:0}
+.case-data tbody tr:last-child{color:var(--accent);font-weight:700}
+.detail #ctr .more{display:inline-block;white-space:normal;max-width:100%}
