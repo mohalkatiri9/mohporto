@@ -47,3 +47,26 @@ test('Published and scheduled schema matches article content and evidence',async
   }
   assert.equal(datasets,2)
 })
+
+test('Local SEO sitemap and monthly starting prices match the landing pages',async ()=>{
+  const local = read('sitemap-lokal.xml')
+  const main = await page(origin+'/sitemap.xml')
+  const paths = ['/id/jasa-seo/','/id/jasa-seo/jakarta/','/id/jasa-seo/bogor/']
+  assert.deepEqual([...local.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),paths.map(p=>origin+p))
+  assert.ok(read('robots.txt').includes('Sitemap: '+origin+'/sitemap-lokal.xml'))
+  for (const path of paths) assert.ok(main.includes('<loc>'+origin+path+'</loc>'))
+  for (const path of paths.slice(1)) {
+    const html = await page(origin+path)
+    const graph = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+    const offer = graph.find(n=>n['@type']==='Service').offers
+    assert.equal(offer.url,origin+path+'#pendampingan')
+    assert.equal(offer.priceSpecification.minPrice,5000000)
+    assert.equal(offer.priceSpecification.priceCurrency,'IDR')
+    assert.equal(offer.priceSpecification.unitCode,'MON')
+    assert.ok(html.includes('id="pendampingan"'))
+    assert.ok(html.includes('<strong>Pendampingan SEO mulai Rp5 juta per bulan.</strong>'))
+    const faq = graph.find(n=>n['@type']==='FAQPage').mainEntity
+    const price = faq.find(q=>q.name.startsWith('Berapa biaya jasa SEO'))
+    assert.ok(html.split('</head>')[1].replace(/<[^>]+>/g,'').includes(price.acceptedAnswer.text))
+  }
+})
