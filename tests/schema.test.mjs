@@ -118,3 +118,34 @@ test('The case study keeps a dated baseline and links to the revised guide',asyn
   assert.ok(guide.includes('id="stok-kosong"') && guide.includes('href="'+stock+'"'))
   assert.ok((await page(origin+stock)).includes('<h1>Produk habis'))
 })
+
+test('Profile examples resolve and the audit links to its dated public evidence',async ()=>{
+  const profile = await page(origin+'/id/mohammad-alkatiri/')
+  const examples = profile.split('id="pekerjaan-seo"')[1].split('</section>')[0].split('<h2>')[0]
+  const refs = [...examples.matchAll(/href="(\/[^"]+)#([^"]+)"/g)]
+  assert.equal(refs.length,3)
+  for (const [,path,anchor] of refs) {
+    assert.ok((await page(origin+path)).includes('id="'+anchor+'"'))
+  }
+  const html = await page(origin+'/id/studi-kasus-seo/')
+  const graph = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const data = graph.find(n=>n['@type']==='Article').hasPart
+  assert.ok(html.includes('href="'+data.sameAs+'"'))
+  assert.ok(data.sameAs.endsWith(new URL(data.distribution.contentUrl).pathname))
+  assert.ok(html.includes('href="'+new URL('tests/seo_snapshot.py', data.sameAs).href+'"'))
+  const rows = read(new URL(data.distribution.contentUrl).pathname.slice(1)).trim().split('\n')
+  for (const [city,count] of [['jakarta',9],['bogor',10]]) {
+    assert.ok(rows.some(r=>r.endsWith('/id/jasa-seo/'+city+'/,200,1,'+count)))
+  }
+})
+
+test('Professional identities are visible on the author profile',async ()=>{
+  const html = await page(origin+'/id/mohammad-alkatiri/')
+  const graph = JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const id = graph.find(n=>n['@type']==='ProfilePage').mainEntity['@id']
+  const person = graph.find(n=>n['@id']===id)
+  assert.equal(person['@type'],'Person')
+  for (const url of person.sameAs) {
+    assert.ok(html.split('</head>')[1].includes('href="'+url+'"'))
+  }
+})

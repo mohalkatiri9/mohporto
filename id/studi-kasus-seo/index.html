@@ -129,6 +129,8 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
           "canonical_sesuai",
           "halaman_perujuk_internal"
         ],
+        "measurementTechnique": "Pemeriksaan HTTP dan penguraian HTML untuk menghitung halaman perujuk unik dalam sitemap.",
+        "sameAs": "https://github.com/mohalkatiri9/mohporto/blob/23a91ee6594a0b046a98e12d99220e7c4f01aad1/audit-seo-2026-12-26.csv",
         "distribution": {
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
@@ -239,6 +241,8 @@ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 <a href="/audit-seo-2026-12-26.csv" download>Unduh hasil audit sebelum perubahan (CSV, 44 URL) →</a>
 </div></div>
 <p><strong>Cara membaca CSV.</strong> Angka 1 pada kolom <code>canonical_sesuai</code> berarti alamat kanonis sama dengan URL yang diperiksa. Setiap halaman perujuk dihitung sekali, termasuk jika tautannya ada di menu. Hitungan hanya mencakup tautan HTML dari URL lain dalam sitemap. Status indeks Google perlu diperiksa terpisah.</p>
+<p><strong>Periksa satu baris.</strong> Cari alamat yang berakhir dengan <code>/jakarta/</code> di <a href="https://github.com/mohalkatiri9/mohporto/blob/23a91ee6594a0b046a98e12d99220e7c4f01aad1/audit-seo-2026-12-26.csv">salinan CSV di GitHub</a>. Pada hari audit, 9 halaman lain menautkan halaman Jakarta. Untuk Bogor, jumlahnya 10. Angka ini menghitung halaman perujuk di situs ini, bukan jumlah pengunjung.</p>
+<p>Anda bisa melihat <a href="https://github.com/mohalkatiri9/mohporto/blob/23a91ee6594a0b046a98e12d99220e7c4f01aad1/tests/seo_snapshot.py">kode pemeriksaan di GitHub</a> untuk memeriksa cara menghitungnya. Jika dijalankan lagi, kode membaca sitemap dan tautan yang tersedia saat itu. Hasilnya bisa berubah setelah artikel terbit atau tautan diperbarui.</p>
 </section>
 <section class="answers" id="faq"><h2>Pertanyaan <i>umum</i></h2><div><details><summary>Apakah setiap klik berarti ada pembeli baru?</summary><p>Tidak. Orang yang sama bisa mengeklik lebih dari sekali. Untuk tahu berapa yang akhirnya membeli, kita perlu mencocokkan kunjungan dari Google dengan transaksi di toko.</p></details>
 <details><summary>Apa yang bisa dipelajari dari rasio klik 0,7%?</summary><p>Dari setiap 1.000 tayangan, rata-rata ada sekitar 7 klik. Angka rata-rata situs bisa menutupi perbedaan antarhalaman. Saya akan membandingkan halaman dengan posisi dan jenis pencarian serupa sebelum mengubah judulnya.</p></details>
