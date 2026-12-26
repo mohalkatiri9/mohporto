@@ -149,3 +149,42 @@ test('Professional identities are visible on the author profile',async ()=>{
     assert.ok(html.split('</head>')[1].includes('href="'+url+'"'))
   }
 })
+
+test('Buyer guides remain discoverable as scheduled articles are released',async ()=>{
+  const hub = origin+'/id/insights/'
+  const buyers = ['jasa-seo-5-juta-per-bulan','freelancer-atau-agency-seo-jakarta'].map(slug=>hub+slug+'/')
+  for (const [time,total,lastmod] of [
+    ['2026-12-26T01:59Z',20,'2026-12-26'],
+    ['2026-12-26T02:00Z',21,'2026-12-26'],
+    ['2027-01-02T02:00Z',27,'2027-01-01']
+  ]) {
+    const render = async url=>(await serve(new Request(url),{ASSETS:{fetch:asset}},Date.parse(time))).text()
+    const html=await render(hub)
+    const sitemap=await render(origin+'/sitemap.xml')
+    const graph=JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+    const list=graph.find(n=>n['@type']==='CollectionPage').mainEntity
+    const cards=[...html.matchAll(/<div class="guide-grid">([\s\S]*?)<\/div>/g)]
+      .flatMap(m=>[...m[1].matchAll(/<a href="([^"]+)"/g)].map(link=>origin+link[1]))
+    assert.ok(html.includes('<title>'+total+' Panduan SEO'))
+    assert.equal(list.numberOfItems,total)
+    assert.equal(new Set(cards).size,total)
+    assert.deepEqual(list.itemListElement.map(item=>item.url),cards)
+    assert.ok(sitemap.includes('<loc>'+hub+'</loc><lastmod>'+lastmod))
+    for(const url of buyers){
+      assert.ok(cards.includes(url))
+      assert.ok(sitemap.includes('<loc>'+url+'</loc>'))
+    }
+  }
+  for(const [i,url] of buyers.entries()){
+    const html=await page(url)
+    const service=origin+'/id/jasa-seo/'+(i?'jakarta/':'')
+    assert.ok((await page(service)).includes('href="'+new URL(url).pathname+'"'))
+    assert.ok(html.includes('href="'+new URL(buyers[1-i]).pathname+'"'))
+    const article=html.split('<article')[1].split('</article>')[0]
+    for(const [,href] of article.matchAll(/href="([/#][^"]*)"/g)){
+      const target=new URL(href,url)
+      const doc=await page(origin+target.pathname)
+      if(target.hash) assert.ok(doc.includes('id="'+target.hash.slice(1)+'"'),href)
+    }
+  }
+})

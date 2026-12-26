@@ -51,7 +51,7 @@ function directory(html,live) {
     items.forEach((item,i)=>item.position=i+1)
     list.numberOfItems=items.length
     return start+JSON.stringify(data)+'</script>'
-  }).replaceAll('18 Panduan SEO',(18+live.length)+' Panduan SEO')
+  }).replace(/\b(\d+) Panduan SEO/g,(_,count)=>(Number(count)+live.length)+' Panduan SEO')
 }
 
 export async function serve(req,env,now) {
@@ -69,7 +69,11 @@ export async function serve(req,env,now) {
   if(post) body=article(body,post)
   else if(live.length && xml){
     const entries=live.map(p=>'<url><loc>'+origin+path(p)+'</loc><lastmod>'+p.date+'</lastmod></url>').join('\n')
-    body=body.replace('</urlset>',entries+'\n</urlset>').replace('<loc>'+origin+hub+'</loc><lastmod>2026-12-25','<loc>'+origin+hub+'</loc><lastmod>'+live.at(-1).date)
+    const hubEntry='<loc>'+origin+hub+'</loc><lastmod>'
+    body=body.replace('</urlset>',entries+'\n</urlset>').replace(
+      /<loc>[^<]+<\/loc><lastmod>\d{4}-\d{2}-\d{2}/g,
+      entry=>entry.startsWith(hubEntry) && entry.slice(-10)<live.at(-1).date ? hubEntry+live.at(-1).date : entry
+    )
   } else if(live.length) body=directory(body,live)
   return new Response(req.method==='HEAD'?null:body,{headers:{'Content-Type':(xml?'application/xml':'text/html')+'; charset=utf-8','Cache-Control':'no-cache'}})
 }
