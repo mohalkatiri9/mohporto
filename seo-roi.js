@@ -18,6 +18,18 @@
       return
     }
 
+    if (panel.dataset.mode === 'target') {
+      const values = Object.fromEntries(fields.map(field => [field.name, field.valueAsNumber]))
+      const {cost, value, contribution, conversion} = values
+      // Scale percentages before division so exact break-even multiples stay whole.
+      const orders = Math.ceil(cost * 100 / (value * contribution))
+      const inquiries = Math.ceil(orders * 100 / conversion)
+      result.textContent = 'Kontribusi per pesanan Rp' + whole.format(value * contribution / 100) +
+        '. Target per bulan minimal ' + whole.format(orders) + ' pesanan tambahan. Perkiraan kebutuhan ' +
+        whole.format(inquiries) + ' pertanyaan tambahan.'
+      return
+    }
+
     const [baseline, actual, margin, cost] = fields.map(field => field.valueAsNumber)
     const net = (actual - baseline) * margin - cost
     const extra = Math.ceil(cost / margin)
